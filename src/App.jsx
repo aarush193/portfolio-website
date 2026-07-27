@@ -1,9 +1,10 @@
 import React from 'react';
+import Navbar from './components/Navbar.jsx';
 
 function App() {
   return (
     <div className="portfolio-app">
-      <main>Portfolio initializing...</main>
+      <Navbar />
     </div>
   );
 }
