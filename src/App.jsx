@@ -5,6 +5,8 @@ import About from './components/About.jsx';
 import Projects from './components/Projects.jsx';
 import Skills from './components/Skills.jsx';
 import Experience from './components/Experience.jsx';
+import Journey from './components/Journey.jsx';
+import Achievements from './components/Achievements.jsx';
 import Education from './components/Education.jsx';
 
 function App() {
@@ -16,6 +18,8 @@ function App() {
       <Projects />
       <Skills />
       <Experience />
+      <Journey />
+      <Achievements />
       <Education />
     </div>
   );
