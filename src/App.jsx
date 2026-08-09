@@ -8,6 +8,8 @@ import Experience from './components/Experience.jsx';
 import Journey from './components/Journey.jsx';
 import Achievements from './components/Achievements.jsx';
 import Education from './components/Education.jsx';
+import Contact from './components/Contact.jsx';
+import Footer from './components/Footer.jsx';
 
 function App() {
   return (
@@ -21,6 +23,8 @@ function App() {
       <Journey />
       <Achievements />
       <Education />
+      <Contact />
+      <Footer />
     </div>
   );
 }
