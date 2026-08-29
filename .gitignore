@@ -1,7 +1,23 @@
+# dependencies
 node_modules
+
+# build & framework output
+.svelte-kit
+build
 dist
-.DS_Store
-Thumbs.db
+.vercel
+
+# logs
+*.log
+
+# environment variables
 .env
 .env.*
 !.env.example
+
+# local planning notes
+REVAMP_PLAN.md
+
+# OS files
+.DS_Store
+Thumbs.db
