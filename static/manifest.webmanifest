@@ -1,0 +1,15 @@
+{
+  "name": "Aarush Solomon — Portfolio",
+  "short_name": "Aarush Solomon",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5F7FA",
+  "theme_color": "#2563EB",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
