@@ -35,6 +35,58 @@ export interface ProjectItem {
 
 export const projects: ProjectItem[] = [
   {
+    slug: 'tripplanner-ai',
+    title: 'TripPlanner AI',
+    subtitle: 'Multimodal Travel Planning & Route Engine',
+    category: 'ai',
+    flagship: true,
+    year: '2026',
+    domain: 'trip-planner-orpin-omega.vercel.app',
+    summary:
+      'Multimodal itinerary planner engineered with Next.js 16, React 19, and TypeScript. Extracts landmarks and categories from uploaded screenshots via Google Gemini 3.7 Vision, then optimizes multi-day travel routes using geospatial clustering.',
+    highlights: [
+      'Gemini 3.7 Vision extraction pipeline for landmarks, categories, and trip context from screenshots',
+      'Geospatial itinerary optimizer combining Haversine distance, K-Means/Medoids, Farthest-First, and 2-Opt local search',
+      'OpenStreetMap / Nominatim geocoding and place discovery with offline deterministic fallback',
+      'Supabase & PostgreSQL storage with Row-Level Security, PL/pgSQL triggers, and 36 passing offline unit tests'
+    ],
+    tech: ['Next.js 16', 'React 19', 'TypeScript', 'Gemini 3.7 Vision', 'Supabase', 'PostgreSQL', 'Tailwind CSS'],
+    github: 'https://github.com/aarush193',
+    demo: 'https://trip-planner-orpin-omega.vercel.app/',
+    simulatorType: 'tripplanner',
+    trace: {
+      endpoint: '/api/extract-landmarks',
+      method: 'POST',
+      status: '200 OK',
+      latency: '142ms',
+      guarantee: '36/36 route & extraction tests passing'
+    },
+    caseStudy: {
+      problem:
+        'Travelers collect screenshots from reels, blogs, and maps, then manually spend hours sorting pins into sensible day-by-day routes without backtracking across a city.',
+      architecture: [
+        'Next.js 16 App Router handles upload intake and server-side Gemini 3.7 Vision structured JSON extraction.',
+        'Extracted place names resolve to coordinates via Nominatim REST geocoding with a local cached fallback layer.',
+        'A pure TypeScript geospatial engine partitions stops by day using K-Means/Medoids & Farthest-First seeding, then runs 2-Opt edge swaps over Haversine distances.',
+        'User itineraries persist in PostgreSQL behind Supabase Auth and strict Row-Level Security policies.'
+      ],
+      engineeringDecisions: [
+        {
+          title: 'Deterministic 2-Opt over LLM-ordered itineraries',
+          detail:
+            'Language models frequently hallucinate geography and suggest zig-zagging routes. Keeping Gemini strictly for visual extraction and delegating ordering to Haversine + 2-Opt made routes mathematically verifiable and testable offline.'
+        },
+        {
+          title: '36 Offline Unit Tests for the Routing Core',
+          detail:
+            'Separated coordinate clustering and 2-Opt optimization from network calls so edge cases (single-stop days, distant outliers, duplicate coordinates) run deterministically in milliseconds.'
+        }
+      ],
+      verification:
+        'Verified with 36 offline unit tests covering clustering balance, Haversine accuracy, and 2-Opt convergence, plus live end-to-end screenshot parsing against Gemini 3.7 Vision.'
+    }
+  },
+  {
     slug: 'express-gym',
     title: 'Express Gym Platform',
     subtitle: 'Server-Side Routing & Multi-Page Web App',
