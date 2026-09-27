@@ -87,6 +87,57 @@ export const projects: ProjectItem[] = [
     }
   },
   {
+    slug: 'skillswap',
+    title: 'SkillSwap',
+    subtitle: 'Time-Bank Skill Exchange & Atomic Ledger',
+    category: 'fullstack',
+    flagship: true,
+    year: '2026',
+    domain: 'skillswap-orcin-psi.vercel.app',
+    summary:
+      'Full-stack collaborative time-bank platform where members trade mentoring and technical sessions using Time Credits. Built on Next.js 16 SSR and PostgreSQL RPC functions to guarantee atomic escrow locks and zero-overdraft settlements.',
+    highlights: [
+      'Two-sided Time Bank economy with available vs. reserved escrow balances and proposal lifecycles',
+      'Transactional PostgreSQL RPC functions enforcing atomic ledger settlements and Row-Level Security',
+      'Two-party completion confirmation preventing premature credit release or double-spending',
+      'Migrated to Next.js 16 SSR architecture, resolving 15+ server/client hydration mismatches'
+    ],
+    tech: ['Next.js 16', 'React', 'TypeScript', 'Supabase', 'PostgreSQL', 'PL/pgSQL', 'Tailwind CSS'],
+    github: 'https://github.com/aarush193/SkillSwap',
+    demo: 'https://skillswap-orcin-psi.vercel.app/',
+    simulatorType: 'skillswap',
+    trace: {
+      endpoint: 'execute_exchange(session_id)',
+      method: 'RPC',
+      status: 'COMMITTED',
+      latency: '64ms',
+      guarantee: 'ACID escrow + RLS enforced'
+    },
+    caseStudy: {
+      problem:
+        'Peer-to-peer skill exchanges break down when balances are updated optimistically from client code—race conditions, partial failures, or skipped confirmations corrupt user credit totals.',
+      architecture: [
+        'Next.js 16 Server Components fetch authenticated profile ledgers and active exchange proposals without client waterfalls.',
+        'Proposal acceptance reserves Time Credits in an escrow state inside PostgreSQL rather than deducting directly.',
+        'Final settlement runs through a single PL/pgSQL RPC function (`execute_exchange`) requiring dual confirmation and writing an immutable ledger row.'
+      ],
+      engineeringDecisions: [
+        {
+          title: 'Database-level RPC transactions instead of multi-step client API calls',
+          detail:
+            'Moving balance checks, escrow release, and ledger insertion into one PostgreSQL transaction eliminates race conditions and guarantees balance invariants.'
+        },
+        {
+          title: 'Next.js 16 SSR hydration cleanup',
+          detail:
+            'Audited cookie-backed Supabase SSR auth boundaries and eliminated 15+ hydration mismatches across protected dashboard routes.'
+        }
+      ],
+      verification:
+        'Tested negative-balance guards, concurrent proposal acceptance, and two-party settlement flows directly against Supabase PostgreSQL.'
+    }
+  },
+  {
     slug: 'express-gym',
     title: 'Express Gym Platform',
     subtitle: 'Server-Side Routing & Multi-Page Web App',
