@@ -1,0 +1,114 @@
+<script lang="ts">
+  import { page } from '$app/state';
+  import { siteConfig } from '$lib/data/site';
+  import { theme } from '$lib/stores/theme.svelte';
+  import { command } from '$lib/stores/command.svelte';
+  import { Command, Menu, Moon, Sun, X } from '@lucide/svelte';
+
+  let mobileOpen = $state(false);
+  let scrolled = $state(false);
+
+  $effect(() => {
+    const onScroll = () => {
+      scrolled = window.scrollY > 16;
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  });
+
+  function closeMobile() {
+    mobileOpen = false;
+  }
+</script>
+
+<header
+  class="sticky top-0 z-40 w-full transition-colors duration-200 {scrolled
+    ? 'border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-md'
+    : 'border-b border-transparent bg-transparent'}"
+>
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+    <a
+      href="/"
+      class="group flex items-center gap-2.5 font-[var(--font-display)] text-base font-bold tracking-tight text-[var(--ink)]"
+    >
+      <span
+        class="inline-flex h-7 w-7 items-center justify-center rounded-md bg-[var(--ink)] text-xs font-bold text-[var(--bg)] transition-transform duration-200 group-hover:-translate-y-0.5"
+      >
+        AS
+      </span>
+      <span>{siteConfig.name}</span>
+    </a>
+
+    <nav aria-label="Primary navigation" class="hidden items-center gap-1 md:flex">
+      {#each siteConfig.navLinks as link}
+        <a
+          href={link.href}
+          class="rounded-md px-3 py-1.5 text-sm font-medium text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]"
+          aria-current={page.url.pathname === '/' && page.url.hash === `#${link.id}` ? 'page' : undefined}
+        >
+          {link.label}
+        </a>
+      {/each}
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <button
+        type="button"
+        onclick={() => command.openPalette()}
+        class="inline-flex h-9 items-center gap-2 rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 text-xs font-medium text-[var(--ink-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink)]"
+        aria-label="Open command palette"
+      >
+        <Command class="h-3.5 w-3.5" />
+        <span class="hidden sm:inline">Jump</span>
+        <kbd class="hidden rounded border border-[var(--border)] bg-[var(--surface-subtle)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--ink-subtle)] sm:inline">
+          ⌘K
+        </kbd>
+      </button>
+
+      <button
+        type="button"
+        onclick={() => theme.toggle()}
+        class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--ink-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink)]"
+        aria-label={theme.current === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+        title={theme.current === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+      >
+        {#if theme.current === 'dark'}
+          <Sun class="h-4 w-4" />
+        {:else}
+          <Moon class="h-4 w-4" />
+        {/if}
+      </button>
+
+      <button
+        type="button"
+        onclick={() => (mobileOpen = !mobileOpen)}
+        class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] md:hidden"
+        aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+        aria-expanded={mobileOpen}
+      >
+        {#if mobileOpen}
+          <X class="h-4 w-4" />
+        {:else}
+          <Menu class="h-4 w-4" />
+        {/if}
+      </button>
+    </div>
+  </div>
+
+  {#if mobileOpen}
+    <div class="border-t border-[var(--border)] bg-[var(--surface)] px-4 py-4 md:hidden">
+      <nav aria-label="Mobile navigation" class="flex flex-col gap-1">
+        {#each siteConfig.navLinks as link}
+          <a
+            href={link.href}
+            onclick={closeMobile}
+            class="rounded-md px-3 py-2.5 text-sm font-medium text-[var(--ink-muted)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]"
+          >
+            {link.label}
+          </a>
+        {/each}
+      </nav>
+    </div>
+  {/if}
+</header>
