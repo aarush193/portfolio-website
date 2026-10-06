@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Hero from '$lib/components/Hero.svelte';
   import { siteConfig } from '$lib/data/site';
 </script>
 
@@ -6,3 +7,5 @@
   <title>{siteConfig.name} — {siteConfig.role}</title>
   <meta name="description" content={siteConfig.summary} />
 </svelte:head>
+
+<Hero />
