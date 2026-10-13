@@ -1,5 +1,6 @@
 <script lang="ts">
   import Hero from '$lib/components/Hero.svelte';
+  import WorkSection from '$lib/components/WorkSection.svelte';
   import { siteConfig } from '$lib/data/site';
 </script>
 
@@ -9,3 +10,4 @@
 </svelte:head>
 
 <Hero />
+<WorkSection />
