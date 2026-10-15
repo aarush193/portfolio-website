@@ -1,6 +1,7 @@
 <script lang="ts">
   import Hero from '$lib/components/Hero.svelte';
   import WorkSection from '$lib/components/WorkSection.svelte';
+  import ExperienceSection from '$lib/components/ExperienceSection.svelte';
   import { siteConfig } from '$lib/data/site';
 </script>
 
@@ -11,3 +12,4 @@
 
 <Hero />
 <WorkSection />
+<ExperienceSection />
