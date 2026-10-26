@@ -2,7 +2,10 @@
   import '../app.css';
   import Navbar from '$lib/components/Navbar.svelte';
   import Footer from '$lib/components/Footer.svelte';
+  import CommandPalette from '$lib/components/CommandPalette.svelte';
   import { theme } from '$lib/stores/theme.svelte';
+  import { command } from '$lib/stores/command.svelte';
+  import { Check } from '@lucide/svelte';
 
   let { children } = $props();
 
@@ -20,6 +23,7 @@
 
 <div class="flex min-h-screen flex-col bg-[var(--bg)] text-[var(--ink)]">
   <Navbar />
+  <CommandPalette />
 
   <main id="main-content" class="flex-1">
     {@render children()}
@@ -27,3 +31,14 @@
 
   <Footer />
 </div>
+
+{#if command.toast}
+  <div
+    role="status"
+    aria-live="polite"
+    class="fixed right-4 bottom-4 z-50 inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm font-medium text-[var(--ink)] shadow-[var(--shadow-elevated)]"
+  >
+    <Check class="h-4 w-4 text-[var(--status)]" />
+    {command.toast}
+  </div>
+{/if}
