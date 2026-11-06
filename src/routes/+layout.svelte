@@ -1,5 +1,6 @@
 <script lang="ts">
   import '../app.css';
+  import { onNavigate } from '$app/navigation';
   import Navbar from '$lib/components/Navbar.svelte';
   import Footer from '$lib/components/Footer.svelte';
   import CommandPalette from '$lib/components/CommandPalette.svelte';
@@ -11,6 +12,18 @@
 
   $effect(() => {
     theme.init();
+  });
+
+  onNavigate((navigation) => {
+    if (!document.startViewTransition) return;
+    if (navigation.from?.url.pathname === navigation.to?.url.pathname) return;
+
+    return new Promise((resolve) => {
+      document.startViewTransition(async () => {
+        resolve();
+        await navigation.complete;
+      });
+    });
   });
 </script>
 
