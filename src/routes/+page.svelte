@@ -10,6 +10,11 @@
 <svelte:head>
   <title>{siteConfig.name} — {siteConfig.role}</title>
   <meta name="description" content={siteConfig.summary} />
+  <meta property="og:title" content={`${siteConfig.name} — ${siteConfig.role}`} />
+  <meta property="og:description" content={siteConfig.summary} />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href={siteConfig.url} />
 </svelte:head>
 
 <Hero />
