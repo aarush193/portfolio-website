@@ -76,3 +76,15 @@ pre,
 kbd {
   font-family: var(--font-mono);
 }
+
+/* Visible accessible keyboard focus ring */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Subtle dot-grid surface texture for workbench panels */
+.workbench-grid {
+  background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
