@@ -2,44 +2,59 @@
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
+/* Light Mode: 04 Editorial — Swiss / Magazine */
 :root {
-  --bg: #f5f7fa;
-  --surface: #ffffff;
-  --surface-subtle: #edf1f7;
-  --border: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --ink: #0f172a;
-  --ink-muted: #475569;
-  --ink-subtle: #64748b;
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
-  --accent-soft: rgba(37, 99, 235, 0.08);
-  --status: #0d9488;
-  --status-soft: rgba(13, 148, 136, 0.1);
-  --code-bg: #f1f5f9;
-  --shadow-elevated: 0 12px 32px -12px rgba(15, 23, 42, 0.12), 0 1px 2px rgba(15, 23, 42, 0.05);
+  --bg: #f6f3ec;
+  --surface: #fcfbf8;
+  --surface-elevated: #efece3;
+  --surface-subtle: #e6e2d6;
+  --border: rgba(20, 20, 19, 0.14);
+  --border-strong: rgba(20, 20, 19, 0.32);
+  --ink: #141413;
+  --ink-muted: #57544d;
+  --ink-subtle: #7d7970;
+  --accent: #141413;
+  --accent-ink: #f6f3ec;
+  --accent-hover: #2c2c29;
+  --accent-soft: rgba(20, 20, 19, 0.06);
+  --plus: #e84118;
+  --plus-soft: rgba(232, 65, 24, 0.11);
+  --status: #0f766e;
+  --status-soft: rgba(15, 118, 110, 0.1);
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.1);
+  --code-bg: #ede9df;
+  --shadow-elevated: 0 18px 40px -20px rgba(20, 20, 19, 0.16), 0 1px 2px rgba(20, 20, 19, 0.05);
 
   --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
+/* Dark Mode (Default): 06 Dark Minimal — Monochrome Plus (Signal Vermilion) */
 [data-theme='dark'] {
-  --bg: #111317;
-  --surface: #181b21;
-  --surface-subtle: #1f232b;
-  --border: #262a34;
-  --border-strong: #363c4a;
-  --ink: #f3f4f6;
-  --ink-muted: #9ca3af;
-  --ink-subtle: #6b7280;
-  --accent: #60a5fa;
-  --accent-hover: #93c5fd;
-  --accent-soft: rgba(96, 165, 250, 0.12);
-  --status: #2dd4bf;
-  --status-soft: rgba(45, 212, 191, 0.12);
-  --code-bg: #0d0f13;
-  --shadow-elevated: 0 16px 36px -12px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.3);
+  --bg: #080809;
+  --surface: #101012;
+  --surface-elevated: #17171a;
+  --surface-subtle: #1e1e22;
+  --border: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.24);
+  --ink: #f5f5f5;
+  --ink-muted: #9a9aa3;
+  --ink-subtle: #66666f;
+  --accent: #f5f5f5;
+  --accent-ink: #080809;
+  --accent-hover: #d8d8dc;
+  --accent-soft: rgba(255, 255, 255, 0.08);
+  --plus: #ff4d29;
+  --plus-soft: rgba(255, 77, 41, 0.14);
+  --status: #10b981;
+  --status-soft: rgba(16, 185, 129, 0.13);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+  --code-bg: #0c0c0e;
+  --shadow-elevated: 0 28px 60px -24px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.04);
 }
 
 html {
@@ -67,7 +82,7 @@ h2,
 h3,
 h4 {
   font-family: var(--font-display);
-  letter-spacing: -0.028em;
+  letter-spacing: -0.03em;
   color: var(--ink);
 }
 
@@ -77,16 +92,61 @@ kbd {
   font-family: var(--font-mono);
 }
 
-/* Visible accessible keyboard focus ring */
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--plus);
   outline-offset: 2px;
 }
 
-/* Subtle dot-grid surface texture for workbench panels */
-.workbench-grid {
-  background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
-  background-size: 18px 18px;
+/* Global subtle architectural coordinate grid */
+.mono-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Interactive pointer-tracking spotlight card sheen */
+.interactive-panel {
+  position: relative;
+  overflow: hidden;
+}
+
+.interactive-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 260ms ease;
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    color-mix(in srgb, var(--plus) 10%, transparent),
+    transparent 65%
+  );
+}
+
+.interactive-panel:hover::before {
+  opacity: 1;
+}
+
+/* Single orchestrated Hero entrance */
+@keyframes hero-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-enter {
+  animation: hero-reveal 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-enter-delay {
+  animation: hero-reveal 560ms cubic-bezier(0.16, 1, 0.3, 1) 90ms both;
 }
 
 /* View transition tuning */

@@ -3,8 +3,8 @@
   "short_name": "Aarush Solomon",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F5F7FA",
-  "theme_color": "#2563EB",
+  "background_color": "#080809",
+  "theme_color": "#FF4D29",
   "icons": [
     {
       "src": "/favicon.svg",
