@@ -1,94 +1,51 @@
 <script lang="ts">
-  import { siteConfig } from '$lib/data/site';
-  import { command } from '$lib/stores/command.svelte';
-  import SocialIcon from '$lib/components/SocialIcon.svelte';
-  import { ArrowUpRight, Check, Copy, Cpu, Database, MapPin, Play, ShieldCheck } from '@lucide/svelte';
+  import { siteConfig } from "$lib/data/site";
+  import { command } from "$lib/stores/command.svelte";
+  import SocialIcon from "$lib/components/SocialIcon.svelte";
+  import { ArrowUpRight, Check, Copy, MapPin } from '@lucide/svelte';
 
   let copiedEmail = $state(false);
-  let activeTier = $state(0);
+  let pointerX = $state(0);
+  let pointerY = $state(0);
+  let heroEl = $state<HTMLElement | null>(null);
 
-  const systemProfiles = {
-    tripplanner: {
-      title: 'TripPlanner AI',
-      subtitle: 'Gemini 3.7 Vision + Geospatial 2-Opt Pipeline',
-      slug: '/projects/tripplanner-ai',
-      tiers: [
-        {
-          label: 'Vision Intake',
-          spec: 'Gemini 3.7 Multimodal',
-          endpoint: 'POST /api/extract-landmarks',
-          latency: '142ms',
-          status: '200 OK',
-          note: 'Parses screenshots into structured POI JSON with confidence tags.'
-        },
-        {
-          label: 'Geospatial Engine',
-          spec: 'K-Means + 2-Opt Search',
-          endpoint: 'optimizeRoute(pois, days)',
-          latency: '11ms',
-          status: '36/36 TESTS',
-          note: 'Clusters stops via Haversine distance and removes route crossings.'
-        },
-        {
-          label: 'Persistence & Auth',
-          spec: 'Supabase PostgreSQL + RLS',
-          endpoint: 'INSERT itineraries (RLS)',
-          latency: '18ms',
-          status: 'VERIFIED',
-          note: 'Row-Level Security restricts saved routes to authenticated owners.'
-        }
-      ]
-    },
-    skillswap: {
-      title: 'SkillSwap Ledger',
-      subtitle: 'Next.js 16 SSR + Atomic Time-Bank Escrow',
-      slug: '/projects/skillswap',
-      tiers: [
-        {
-          label: 'SSR App Layer',
-          spec: 'Next.js 16 App Router',
-          endpoint: 'GET /dashboard (SSR)',
-          latency: '42ms',
-          status: '200 OK',
-          note: 'Server-rendered user ledger with cookie-backed Supabase SSR auth.'
-        },
-        {
-          label: 'Escrow Settlement',
-          spec: 'PL/pgSQL RPC Transaction',
-          endpoint: 'POST /rpc/execute_exchange',
-          latency: '64ms',
-          status: 'COMMITTED',
-          note: 'Reserves Time Credits on accept and settles atomically on dual sign-off.'
-        },
-        {
-          label: 'Ledger Integrity',
-          spec: 'PostgreSQL Constraints + RLS',
-          endpoint: 'CHECK (balance >= 0)',
-          latency: '8ms',
-          status: 'ACID SAFE',
-          note: 'Database triggers and constraints block concurrent overdrafts.'
-        }
-      ]
-    }
-  } as const;
+  // Precomputed topographic wave contour paths across the hero field
+  const waveContours = Array.from({ length: 16 }, (_, i) => {
+    const yBase = 340 + i * 16;
+    const amp = 75 + i * 4;
+    return `M -40 ${yBase} C 260 ${yBase - amp}, 520 ${yBase + amp * 0.55}, 820 ${yBase - amp * 0.65} S 1220 ${yBase - amp * 1.15}, 1480 ${yBase - amp * 0.45}`;
+  });
 
-  const currentProfile = $derived(systemProfiles[command.activeSystem]);
-  const currentTier = $derived(currentProfile.tiers[activeTier] ?? currentProfile.tiers[0]);
+  $effect(() => {
+    const el = heroEl;
+    if (!el) return;
 
-  function switchSystem(target: 'tripplanner' | 'skillswap') {
-    command.selectSystem(target);
-    activeTier = 0;
-  }
+    const onMove = (e: PointerEvent) => {
+      const rect = el.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width - 0.5;
+      const ny = (e.clientY - rect.top) / rect.height - 0.5;
+      pointerX = Math.round(nx * 24);
+      pointerY = Math.round(ny * 18);
+    };
 
-  function stepNextTier() {
-    activeTier = (activeTier + 1) % currentProfile.tiers.length;
-  }
+    const onLeave = () => {
+      pointerX = 0;
+      pointerY = 0;
+    };
+
+    el.addEventListener('pointermove', onMove, { passive: true });
+    el.addEventListener('pointerleave', onLeave, { passive: true });
+    return () => {
+      el.removeEventListener('pointermove', onMove);
+      el.removeEventListener('pointerleave', onLeave);
+    };
+  });
 
   async function copyEmail() {
     try {
       await navigator.clipboard.writeText(siteConfig.email);
       copiedEmail = true;
-      command.notify('Email copied to clipboard');
+      command.notify("Email copied to clipboard");
       setTimeout(() => (copiedEmail = false), 1800);
     } catch {
       command.notify(siteConfig.email);
@@ -96,41 +53,105 @@
   }
 </script>
 
-<section class="border-b border-[var(--border)] py-14 sm:py-20">
-  <div class="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-center lg:gap-12">
-    <!-- Left Column: Crisp Editorial Positioning -->
-    <div class="lg:col-span-6">
-      <div
-        class="mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-xs font-medium text-[var(--ink-muted)]"
+<section
+  bind:this={heroEl}
+  class="relative overflow-hidden border-b border-[var(--border)] bg-[var(--bg)] py-20 sm:py-28 lg:py-32"
+>
+  <!-- Cinematic Topographic Terrain & Orbital Crosshair Reticle -->
+  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <div
+      class="absolute inset-0"
+      style="background: radial-gradient(circle at 74% 46%, color-mix(in srgb, var(--plus) 8%, transparent), transparent 48%);"
+    ></div>
+
+    <svg
+      viewBox="0 0 1440 620"
+      preserveAspectRatio="xMidYMid slice"
+      class="h-full w-full opacity-90"
+    >
+      <defs>
+        <linearGradient id="terrain-fade" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="var(--ink)" stop-opacity="0.02" />
+          <stop offset="48%" stop-color="var(--ink)" stop-opacity="0.14" />
+          <stop offset="100%" stop-color="var(--ink)" stop-opacity="0.22" />
+        </linearGradient>
+      </defs>
+
+      <!-- Topographic contour ridges -->
+      <g fill="none" stroke="url(#terrain-fade)" stroke-width="1">
+        {#each waveContours as d}
+          <path {d} />
+        {/each}
+      </g>
+
+      <!-- Precision Orbital Reticle (tracks cursor subtly) -->
+      <g
+        style="transform: translate3d({pointerX}px, {pointerY}px, 0); transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1);"
       >
+        <line x1="1060" y1="40" x2="1060" y2="520" stroke="var(--border-strong)" stroke-width="0.9" />
+        <line x1="820" y1="260" x2="1320" y2="260" stroke="var(--border-strong)" stroke-width="0.9" />
+
+        <circle
+          cx="1060"
+          cy="260"
+          r="142"
+          fill="none"
+          stroke="var(--border-strong)"
+          stroke-width="1"
+        />
+        <circle
+          cx="1060"
+          cy="260"
+          r="64"
+          fill="none"
+          stroke="var(--border)"
+          stroke-width="0.9"
+          stroke-dasharray="3 5"
+        />
+
+        <!-- Surgical Signal Vermilion Beacon -->
+        <circle cx="942" cy="338" r="7" fill="var(--plus-soft)" />
+        <circle cx="942" cy="338" r="3" fill="var(--plus)" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- Foreground Editorial Content -->
+  <div class="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="hero-enter max-w-2xl">
+      <div class="mb-6 flex items-center gap-2.5 text-xs font-medium text-[var(--ink-muted)]">
         <span class="relative flex h-2 w-2">
-          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--status)] opacity-60"></span>
-          <span class="relative inline-flex h-2 w-2 rounded-full bg-[var(--status)]"></span>
+          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--plus)] opacity-65"></span>
+          <span class="relative inline-flex h-2 w-2 rounded-full bg-[var(--plus)]"></span>
         </span>
-        {siteConfig.availability}
+        <span>{siteConfig.role}</span>
+        <span class="text-[var(--border-strong)]">/</span>
+        <span>{siteConfig.availability}</span>
       </div>
 
-      <h1 class="text-4xl font-extrabold tracking-tight text-[var(--ink)] sm:text-5xl lg:text-[3.25rem] lg:leading-[1.08]">
+      <h1
+        class="text-4xl font-light tracking-tight text-[var(--ink)] sm:text-6xl lg:text-[4.1rem] lg:leading-[1.04]"
+      >
         {siteConfig.headline}
       </h1>
 
-      <p class="mt-5 max-w-[62ch] text-base leading-relaxed text-[var(--ink-muted)] sm:text-lg">
+      <p class="mt-6 max-w-[54ch] text-base leading-relaxed text-[var(--ink-muted)] sm:text-lg">
         {siteConfig.summary}
       </p>
 
-      <div class="mt-7 flex flex-wrap items-center gap-3">
+      <div class="mt-8 flex flex-wrap items-center gap-3">
         <a
           href="/#work"
-          class="inline-flex h-11 items-center gap-2 rounded-lg bg-[var(--accent)] px-5 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-hover)]"
+          class="inline-flex h-11 items-center gap-2 rounded-full bg-[var(--accent)] px-6 text-sm font-semibold text-[var(--accent-ink)] transition-colors hover:bg-[var(--accent-hover)]"
         >
-          Explore Selected Work
+          Explore Work
           <ArrowUpRight class="h-4 w-4" />
         </a>
 
         <button
           type="button"
           onclick={copyEmail}
-          class="inline-flex h-11 items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 text-sm font-medium text-[var(--ink)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-subtle)]"
+          class="inline-flex h-11 items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface)]/80 px-5 text-sm font-medium text-[var(--ink)] backdrop-blur-sm transition-colors hover:border-[var(--ink)]"
         >
           {#if copiedEmail}
             <Check class="h-4 w-4 text-[var(--status)]" />
@@ -141,143 +162,40 @@
           {/if}
         </button>
       </div>
+    </div>
 
-      <div class="mt-8 flex flex-wrap items-center gap-5 border-t border-[var(--border)] pt-6 text-sm text-[var(--ink-muted)]">
+    <!-- Bottom Location, Socials & Agra GPS Coordinates -->
+    <div
+      class="hero-enter-delay mt-16 flex flex-col justify-between gap-6 border-t border-[var(--border)] pt-6 sm:flex-row sm:items-end"
+    >
+      <div class="flex flex-wrap items-center gap-6 text-xs font-medium text-[var(--ink-muted)]">
         <span class="inline-flex items-center gap-1.5">
-          <MapPin class="h-4 w-4 text-[var(--ink-subtle)]" />
+          <MapPin class="h-3.5 w-3.5 text-[var(--plus)]" />
           {siteConfig.location}
         </span>
-
         <a
           href={siteConfig.github}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 font-medium text-[var(--ink)] transition-colors hover:text-[var(--accent)]"
+          class="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--ink)]"
         >
-          <SocialIcon name="github" class="h-4 w-4" />
+          <SocialIcon name="github" class="h-3.5 w-3.5" />
           GitHub
         </a>
-
         <a
           href={siteConfig.linkedin}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 font-medium text-[var(--ink)] transition-colors hover:text-[var(--accent)]"
+          class="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--ink)]"
         >
-          <SocialIcon name="linkedin" class="h-4 w-4" />
+          <SocialIcon name="linkedin" class="h-3.5 w-3.5" />
           LinkedIn
         </a>
       </div>
-    </div>
 
-    <!-- Right Column: Signature Interactive Architecture Workbench -->
-    <div id="hero-playground" class="lg:col-span-6">
-      <div
-        class="workbench-grid overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-elevated)]"
-      >
-        <!-- Workbench Top Bar -->
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--surface)] px-4 py-3">
-          <div class="flex items-center gap-1 rounded-lg bg-[var(--surface-subtle)] p-1" role="tablist" aria-label="Select flagship system">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={command.activeSystem === 'tripplanner'}
-              onclick={() => switchSystem('tripplanner')}
-              class="rounded-md px-3 py-1.5 text-xs font-semibold transition-colors {command.activeSystem ===
-              'tripplanner'
-                ? 'bg-[var(--surface)] text-[var(--ink)] shadow-xs'
-                : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'}"
-            >
-              TripPlanner AI
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={command.activeSystem === 'skillswap'}
-              onclick={() => switchSystem('skillswap')}
-              class="rounded-md px-3 py-1.5 text-xs font-semibold transition-colors {command.activeSystem ===
-              'skillswap'
-                ? 'bg-[var(--surface)] text-[var(--ink)] shadow-xs'
-                : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'}"
-            >
-              SkillSwap Ledger
-            </button>
-          </div>
-
-          <button
-            type="button"
-            onclick={stepNextTier}
-            class="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--ink)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-subtle)]"
-          >
-            <Play class="h-3 w-3 text-[var(--accent)]" />
-            Step Trace
-          </button>
-        </div>
-
-        <!-- Architecture Tiers -->
-        <div class="space-y-2.5 p-4 sm:p-5">
-          <div class="flex items-center justify-between gap-2 pb-1">
-            <div>
-              <p class="font-[var(--font-display)] text-sm font-bold text-[var(--ink)]">{currentProfile.title}</p>
-              <p class="text-xs text-[var(--ink-muted)]">{currentProfile.subtitle}</p>
-            </div>
-            <a
-              href={currentProfile.slug}
-              class="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)] hover:underline"
-            >
-              Case study
-              <ArrowUpRight class="h-3.5 w-3.5" />
-            </a>
-          </div>
-
-          <div class="space-y-2">
-            {#each currentProfile.tiers as tier, idx}
-              <button
-                type="button"
-                onclick={() => (activeTier = idx)}
-                class="flex w-full items-center justify-between gap-3 rounded-xl border px-3.5 py-3 text-left transition-all {activeTier ===
-                idx
-                  ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
-                  : 'border-[var(--border)] bg-[var(--surface)] hover:border-[var(--border-strong)]'}"
-              >
-                <div class="flex items-center gap-3">
-                  <span
-                    class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--accent)]"
-                  >
-                    {#if idx === 0}
-                      <Cpu class="h-4 w-4" />
-                    {:else if idx === 1}
-                      <ShieldCheck class="h-4 w-4" />
-                    {:else}
-                      <Database class="h-4 w-4" />
-                    {/if}
-                  </span>
-                  <div>
-                    <div class="text-sm font-semibold text-[var(--ink)]">{tier.label}</div>
-                    <div class="text-xs text-[var(--ink-muted)]">{tier.spec}</div>
-                  </div>
-                </div>
-
-                <span class="rounded-md bg-[var(--surface-subtle)] px-2 py-1 font-[var(--font-mono)] text-[11px] font-medium text-[var(--ink-muted)]">
-                  {tier.latency}
-                </span>
-              </button>
-            {/each}
-          </div>
-
-          <!-- Live Trace Console -->
-          <div class="mt-3 rounded-xl border border-[var(--border)] bg-[var(--code-bg)] p-3.5">
-            <div class="flex flex-wrap items-center justify-between gap-2 font-[var(--font-mono)] text-xs">
-              <span class="font-semibold text-[var(--ink)]">{currentTier.endpoint}</span>
-              <span class="rounded bg-[var(--status-soft)] px-2 py-0.5 font-semibold text-[var(--status)]">
-                {currentTier.status}
-              </span>
-            </div>
-            <p class="mt-2 text-xs leading-relaxed text-[var(--ink-muted)]">
-              {currentTier.note}
-            </p>
-          </div>
-        </div>
+      <div class="text-right font-[var(--font-mono)] text-[11px] leading-tight text-[var(--ink-subtle)]">
+        <div>27.1767° N</div>
+        <div>78.0081° E</div>
       </div>
     </div>
   </div>
