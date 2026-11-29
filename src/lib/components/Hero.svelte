@@ -2,7 +2,7 @@
   import { siteConfig } from "$lib/data/site";
   import { command } from "$lib/stores/command.svelte";
   import SocialIcon from "$lib/components/SocialIcon.svelte";
-  import { ArrowUpRight, Check, Copy, MapPin } from '@lucide/svelte';
+  import { ArrowUpRight, Check, Copy, MapPin } from "@lucide/svelte";
 
   let copiedEmail = $state(false);
   let pointerX = $state(0);
@@ -33,11 +33,11 @@
       pointerY = 0;
     };
 
-    el.addEventListener('pointermove', onMove, { passive: true });
-    el.addEventListener('pointerleave', onLeave, { passive: true });
+    el.addEventListener("pointermove", onMove, { passive: true });
+    el.addEventListener("pointerleave", onLeave, { passive: true });
     return () => {
-      el.removeEventListener('pointermove', onMove);
-      el.removeEventListener('pointerleave', onLeave);
+      el.removeEventListener("pointermove", onMove);
+      el.removeEventListener("pointerleave", onLeave);
     };
   });
 
@@ -58,7 +58,10 @@
   class="relative overflow-hidden border-b border-[var(--border)] bg-[var(--bg)] py-20 sm:py-28 lg:py-32"
 >
   <!-- Cinematic Topographic Terrain & Orbital Crosshair Reticle -->
-  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+  <div
+    class="pointer-events-none absolute inset-0 overflow-hidden"
+    aria-hidden="true"
+  >
     <div
       class="absolute inset-0"
       style="background: radial-gradient(circle at 74% 46%, color-mix(in srgb, var(--plus) 8%, transparent), transparent 48%);"
@@ -88,8 +91,22 @@
       <g
         style="transform: translate3d({pointerX}px, {pointerY}px, 0); transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1);"
       >
-        <line x1="1060" y1="40" x2="1060" y2="520" stroke="var(--border-strong)" stroke-width="0.9" />
-        <line x1="820" y1="260" x2="1320" y2="260" stroke="var(--border-strong)" stroke-width="0.9" />
+        <line
+          x1="1060"
+          y1="40"
+          x2="1060"
+          y2="520"
+          stroke="var(--border-strong)"
+          stroke-width="0.9"
+        />
+        <line
+          x1="820"
+          y1="260"
+          x2="1320"
+          y2="260"
+          stroke="var(--border-strong)"
+          stroke-width="0.9"
+        />
 
         <circle
           cx="1060"
@@ -119,10 +136,16 @@
   <!-- Foreground Editorial Content -->
   <div class="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
     <div class="hero-enter max-w-2xl">
-      <div class="mb-6 flex items-center gap-2.5 text-xs font-medium text-[var(--ink-muted)]">
+      <div
+        class="mb-6 flex items-center gap-2.5 text-xs font-medium text-[var(--ink-muted)]"
+      >
         <span class="relative flex h-2 w-2">
-          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--plus)] opacity-65"></span>
-          <span class="relative inline-flex h-2 w-2 rounded-full bg-[var(--plus)]"></span>
+          <span
+            class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--plus)] opacity-65"
+          ></span>
+          <span
+            class="relative inline-flex h-2 w-2 rounded-full bg-[var(--plus)]"
+          ></span>
         </span>
         <span>{siteConfig.role}</span>
         <span class="text-[var(--border-strong)]">/</span>
@@ -130,12 +153,14 @@
       </div>
 
       <h1
-        class="text-4xl font-light tracking-tight text-[var(--ink)] sm:text-6xl lg:text-[4.1rem] lg:leading-[1.04]"
+        class="text-4xl font-normal tracking-tight text-[var(--ink)] sm:text-6xl lg:text-[4rem] lg:leading-[1.08]"
       >
         {siteConfig.headline}
       </h1>
 
-      <p class="mt-6 max-w-[54ch] text-base leading-relaxed text-[var(--ink-muted)] sm:text-lg">
+      <p
+        class="mt-6 max-w-[56ch] text-base leading-[1.7] text-[var(--ink-muted)] sm:text-lg"
+      >
         {siteConfig.summary}
       </p>
 
@@ -168,7 +193,9 @@
     <div
       class="hero-enter-delay mt-16 flex flex-col justify-between gap-6 border-t border-[var(--border)] pt-6 sm:flex-row sm:items-end"
     >
-      <div class="flex flex-wrap items-center gap-6 text-xs font-medium text-[var(--ink-muted)]">
+      <div
+        class="flex flex-wrap items-center gap-6 text-xs font-medium text-[var(--ink-muted)]"
+      >
         <span class="inline-flex items-center gap-1.5">
           <MapPin class="h-3.5 w-3.5 text-[var(--plus)]" />
           {siteConfig.location}
@@ -193,9 +220,11 @@
         </a>
       </div>
 
-      <div class="text-right font-[var(--font-mono)] text-[11px] leading-tight text-[var(--ink-subtle)]">
-        <div>27.1767° N</div>
-        <div>78.0081° E</div>
+      <div
+        class="text-right font-[var(--font-mono)] text-xs leading-snug text-[var(--ink-subtle)]"
+      >
+        <div>28.4089° N</div>
+        <div>77.3178° E</div>
       </div>
     </div>
   </div>

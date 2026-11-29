@@ -55,7 +55,7 @@ export const projects: ProjectItem[] = [
       'OpenStreetMap / Nominatim geocoding and place discovery with offline deterministic fallback',
       'Supabase & PostgreSQL storage with Row-Level Security, PL/pgSQL triggers, and 36 passing offline unit tests'
     ],
-    tech: ['Next.js 16', 'React 19', 'TypeScript', 'Gemini 3.7 Vision', 'Supabase', 'PostgreSQL', 'Tailwind CSS'],
+    tech: ['Next.js 16', 'React 19', 'TypeScript', 'Gemini 3.7 Vision', 'REST APIs', 'Supabase', 'PostgreSQL', 'Tailwind CSS'],
     github: 'https://github.com/aarush193',
     demo: 'https://trip-planner-orpin-omega.vercel.app/',
     simulatorType: 'tripplanner',
@@ -108,7 +108,7 @@ export const projects: ProjectItem[] = [
       'Two-party completion confirmation preventing premature credit release or double-spending',
       'Migrated to Next.js 16 SSR architecture, resolving 15+ server/client hydration mismatches'
     ],
-    tech: ['Next.js 16', 'React', 'TypeScript', 'Supabase', 'PostgreSQL', 'PL/pgSQL', 'Tailwind CSS'],
+    tech: ['Next.js 16', 'React', 'TypeScript', 'Supabase', 'PostgreSQL', 'PL/pgSQL', 'Tailwind CSS', 'Vercel'],
     github: 'https://github.com/aarush193/SkillSwap',
     demo: 'https://skillswap-orcin-psi.vercel.app/',
     simulatorType: 'skillswap',

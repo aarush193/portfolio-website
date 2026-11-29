@@ -2,12 +2,55 @@
   import ProjectSimulator from '$lib/components/ProjectSimulator.svelte';
   import { spotlight } from '$lib/actions/spotlight';
   import { siteConfig } from '$lib/data/site';
+  import { buildJsonLdScript, OG_IMAGE } from '$lib/seo';
   import SocialIcon from '$lib/components/SocialIcon.svelte';
   import { ArrowLeft, ArrowRight, CheckCircle2, ExternalLink } from '@lucide/svelte';
   import type { PageData } from './$types';
 
   let { data }: { data: PageData } = $props();
   const project = $derived(data.project);
+  const canonicalUrl = $derived(`${siteConfig.url}/projects/${project.slug}`);
+  const pageTitle = $derived(`${project.title} — ${siteConfig.name}`);
+
+  const structuredData = $derived(
+    buildJsonLdScript({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'SoftwareApplication',
+          name: project.title,
+          applicationCategory: 'WebApplication',
+          operatingSystem: 'Web',
+          description: project.summary,
+          url: project.demo,
+          codeRepository: project.github,
+          keywords: project.tech.join(', '),
+          author: {
+            '@type': 'Person',
+            name: siteConfig.name,
+            url: siteConfig.url
+          }
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            {
+              '@type': 'ListItem',
+              position: 1,
+              name: 'Home',
+              item: siteConfig.url
+            },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: project.title,
+              item: canonicalUrl
+            }
+          ]
+        }
+      ]
+    })
+  );
 
   const sections = [
     { id: 'preview', label: 'Interactive Preview' },
@@ -45,8 +88,29 @@
 </script>
 
 <svelte:head>
-  <title>{project.title} — {siteConfig.name}</title>
+  <title>{pageTitle}</title>
   <meta name="description" content={project.summary} />
+  <meta name="robots" content="index, follow" />
+  <meta name="keywords" content={project.tech.join(', ')} />
+  <link rel="canonical" href={canonicalUrl} />
+
+  <meta property="og:site_name" content={siteConfig.name} />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={project.summary} />
+  <meta property="og:image" content={OG_IMAGE.url} />
+  <meta property="og:image:width" content={OG_IMAGE.width} />
+  <meta property="og:image:height" content={OG_IMAGE.height} />
+  <meta property="og:image:alt" content={`${project.title} — ${project.subtitle}`} />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={pageTitle} />
+  <meta name="twitter:description" content={project.summary} />
+  <meta name="twitter:image" content={OG_IMAGE.url} />
+  <meta name="twitter:image:alt" content={`${project.title} — ${project.subtitle}`} />
+
+  {@html structuredData}
 </svelte:head>
 
 <div class="relative">
@@ -95,17 +159,17 @@
       <article class="lg:col-span-9">
         <header class="border-b border-[var(--border)] pb-8">
           <div class="flex flex-wrap items-center gap-2.5 text-xs text-[var(--ink-subtle)]">
-            <span class="rounded-full bg-[var(--plus-soft)] px-2.5 py-0.5 font-semibold text-[var(--plus)]">
+            <span class="rounded-full bg-[var(--plus-soft)] px-2.5 py-0.5 font-semibold text-[var(--plus-text)]">
               {project.year}
             </span>
             <span class="font-[var(--font-mono)]">{project.domain}</span>
           </div>
 
-          <h1 class="mt-3 text-3xl font-light tracking-tight text-[var(--ink)] sm:text-5xl">
+          <h1 class="mt-3 text-3xl font-normal tracking-tight text-[var(--ink)] sm:text-5xl">
             {project.title}
           </h1>
           <p class="mt-2 text-lg font-medium text-[var(--ink-muted)]">{project.subtitle}</p>
-          <p class="mt-4 max-w-[66ch] text-base leading-relaxed text-[var(--ink-muted)]">
+          <p class="mt-4 max-w-[66ch] text-base leading-[1.72] text-[var(--ink-muted)]">
             {project.summary}
           </p>
 
@@ -150,14 +214,14 @@
         <!-- Case Study Body -->
         <div class="mt-12 space-y-10">
           <section id="problem" class="scroll-mt-24">
-            <h2 class="text-2xl font-light text-[var(--ink)]">Problem</h2>
-            <p class="mt-3 max-w-[68ch] text-base leading-relaxed text-[var(--ink-muted)]">
+            <h2 class="text-2xl font-medium text-[var(--ink)]">Problem</h2>
+            <p class="mt-3 max-w-[68ch] text-base leading-[1.72] text-[var(--ink-muted)]">
               {project.caseStudy.problem}
             </p>
           </section>
 
           <section id="architecture" class="scroll-mt-24">
-            <h2 class="text-2xl font-light text-[var(--ink)]">System Architecture</h2>
+            <h2 class="text-2xl font-medium text-[var(--ink)]">System Architecture</h2>
             <div class="mt-4 divide-y divide-[var(--border)] overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
               {#each project.caseStudy.architecture as step, i}
                 <button
@@ -169,19 +233,19 @@
                 >
                   <span
                     class="font-[var(--font-mono)] text-xs font-bold {activeArchStep === i
-                      ? 'text-[var(--plus)]'
+                      ? 'text-[var(--plus-text)]'
                       : 'text-[var(--ink-subtle)]'}"
                   >
                     0{i + 1}
                   </span>
-                  <p class="text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">{step}</p>
+                  <p class="text-[15px] leading-[1.7] text-[var(--ink-muted)] sm:text-base">{step}</p>
                 </button>
               {/each}
             </div>
           </section>
 
           <section id="decisions" class="scroll-mt-24">
-            <h2 class="text-2xl font-light text-[var(--ink)]">Key Engineering Decisions</h2>
+            <h2 class="text-2xl font-medium text-[var(--ink)]">Key Engineering Decisions</h2>
             <div class="mt-4 grid gap-4 sm:grid-cols-2">
               {#each project.caseStudy.engineeringDecisions as decision}
                 <div
@@ -190,7 +254,7 @@
                 >
                   <div class="relative z-10">
                     <h3 class="text-base font-semibold text-[var(--ink)]">{decision.title}</h3>
-                    <p class="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">{decision.detail}</p>
+                    <p class="mt-2 text-[15px] leading-[1.68] text-[var(--ink-muted)]">{decision.detail}</p>
                   </div>
                 </div>
               {/each}
@@ -207,7 +271,7 @@
                 <CheckCircle2 class="h-4 w-4" />
                 Verification & Reliability
               </div>
-              <p class="mt-2 text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
+              <p class="mt-2 text-[15px] leading-[1.7] text-[var(--ink-muted)] sm:text-base">
                 {project.caseStudy.verification}
               </p>
             </div>

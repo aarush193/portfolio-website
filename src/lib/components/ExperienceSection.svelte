@@ -1,18 +1,18 @@
 <script lang="ts">
-  import { education, experience } from '$lib/data/experience';
+  import { achievements, education, experience } from '$lib/data/experience';
   import { spotlight } from '$lib/actions/spotlight';
-  import { Briefcase, Calendar, GraduationCap, MapPin } from '@lucide/svelte';
+  import { Award, Briefcase, Calendar, GraduationCap, MapPin } from '@lucide/svelte';
 
+  let activeRoleIndex = $state(0);
   let selectedSkill = $state<string | null>(null);
   let activeEduIndex = $state(0);
 
-  const skillHighlightMap: Record<string, number> = {
-    HTML5: 0,
-    CSS3: 0,
-    JavaScript: 0,
-    'Responsive UI': 1,
-    Git: 3
-  };
+  const activeRole = $derived(experience[activeRoleIndex] ?? experience[0]);
+
+  function selectRole(idx: number) {
+    activeRoleIndex = idx;
+    selectedSkill = null;
+  }
 
   function toggleSkill(tag: string) {
     selectedSkill = selectedSkill === tag ? null : tag;
@@ -21,91 +21,138 @@
 
 <section id="experience" class="border-b border-[var(--border)] py-16 sm:py-24">
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
-    <div class="grid gap-12 lg:grid-cols-12">
-      <!-- Left: Interactive Internship & Engineering Experience -->
-      <div class="lg:col-span-7">
-        <h2 class="text-3xl font-light tracking-tight text-[var(--ink)] sm:text-4xl">Experience & Background</h2>
-        <p class="mt-2 max-w-[60ch] text-base text-[var(--ink-muted)]">
-          Hands-on internship experience paired with end-to-end full-stack
-          engineering across React, Next.js, Node.js, and PostgreSQL.
-        </p>
+    <!-- Top Band: Experience Header + Present/Prior Role Switcher -->
+    <div class="max-w-2xl">
+      <h2 class="text-3xl font-medium tracking-tight text-[var(--ink)] sm:text-4xl">
+        Experience &amp; Background
+      </h2>
+      <p class="mt-2.5 text-base leading-[1.7] text-[var(--ink-muted)]">
+        Full-stack internship work spanning AI-powered platforms, interactive 3D browser simulations, and Python automation tools.
+      </p>
+    </div>
 
-        <div class="mt-8 space-y-6">
-          {#each experience as item}
-            <article
-              use:spotlight
-              class="interactive-panel rounded-2xl border border-[var(--border)] bg-[var(--surface)]/85 p-6 backdrop-blur-sm transition-colors hover:border-[var(--border-strong)]"
-            >
-              <div class="relative z-10">
-                <div class="flex flex-wrap items-start justify-between gap-4">
-                  <div class="flex items-start gap-3.5">
-                    <span class="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--code-bg)] text-[var(--plus)]">
-                      <Briefcase class="h-4 w-4" />
-                    </span>
-                    <div>
-                      <h3 class="text-lg font-semibold text-[var(--ink)]">{item.role}</h3>
-                      <p class="text-sm font-medium text-[var(--plus)]">{item.company}</p>
-                    </div>
-                  </div>
+    <div class="mt-8 grid gap-6 lg:grid-cols-12">
+      <!-- Role Selector Timeline Rail (Present -> Prior) -->
+      <div
+        class="relative space-y-3 pl-5 before:absolute before:top-5 before:bottom-5 before:left-1.5 before:w-px before:bg-[var(--border)] lg:col-span-4"
+        role="tablist"
+        aria-label="Engineering internships"
+      >
+        {#each experience as item, idx}
+          {@const isSelected = activeRoleIndex === idx}
+          <button
+            type="button"
+            role="tab"
+            aria-selected={isSelected}
+            use:spotlight
+            onclick={() => selectRole(idx)}
+            class="interactive-panel relative block w-full rounded-2xl border p-4 text-left transition-colors {isSelected
+              ? 'border-[var(--border-strong)] bg-[var(--surface)]'
+              : 'border-[var(--border)] bg-[var(--surface)]/50 hover:border-[var(--border-strong)] hover:bg-[var(--surface)]'}"
+          >
+            <span
+              class="absolute top-6 -left-[19px] h-2.5 w-2.5 rounded-full border-2 border-[var(--bg)] transition-colors {isSelected
+                ? 'bg-[var(--plus)]'
+                : 'bg-[var(--border-strong)]'}"
+              aria-hidden="true"
+            ></span>
 
-                  <div class="flex flex-wrap gap-3 text-xs text-[var(--ink-muted)]">
-                    <span class="inline-flex items-center gap-1">
-                      <Calendar class="h-3.5 w-3.5" />
-                      {item.duration}
-                    </span>
-                    <span class="inline-flex items-center gap-1">
-                      <MapPin class="h-3.5 w-3.5" />
-                      {item.location}
-                    </span>
-                  </div>
-                </div>
-
-                <p class="mt-4 text-sm leading-relaxed text-[var(--ink-muted)]">{item.summary}</p>
-
-                <ul class="mt-4 space-y-2 border-t border-[var(--border)] pt-4 text-sm">
-                  {#each item.highlights as bullet, idx}
-                    {@const isHighlighted =
-                      selectedSkill !== null && (skillHighlightMap[selectedSkill] ?? 2) === idx}
-                    <li
-                      class="flex items-start gap-2.5 rounded-lg px-2 py-1 transition-colors {isHighlighted
-                        ? 'bg-[var(--plus-soft)] text-[var(--ink)]'
-                        : selectedSkill !== null
-                          ? 'text-[var(--ink-subtle)]'
-                          : 'text-[var(--ink-muted)]'}"
-                    >
-                      <span
-                        class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full {isHighlighted
-                          ? 'bg-[var(--plus)]'
-                          : 'bg-[var(--border-strong)]'}"
-                      ></span>
-                      <span>{bullet}</span>
-                    </li>
-                  {/each}
-                </ul>
-
-                <div class="mt-4 flex flex-wrap items-center gap-1.5">
-                  {#each item.stack as tag}
-                    <button
-                      type="button"
-                      onclick={() => toggleSkill(tag)}
-                      aria-pressed={selectedSkill === tag}
-                      class="rounded-full border px-3 py-1 text-xs font-medium transition-colors {selectedSkill === tag
-                        ? 'border-[var(--plus)] bg-[var(--plus-soft)] text-[var(--ink)]'
-                        : 'border-[var(--border)] bg-[var(--code-bg)] text-[var(--ink-muted)] hover:border-[var(--border-strong)] hover:text-[var(--ink)]'}"
-                    >
-                      {tag}
-                    </button>
-                  {/each}
-                </div>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-2">
+                <span
+                  class="rounded-full px-2.5 py-0.5 text-xs font-semibold {item.status === 'Present'
+                    ? 'bg-[var(--plus-soft)] text-[var(--plus-text)]'
+                    : 'border border-[var(--border)] bg-[var(--code-bg)] text-[var(--ink-muted)]'}"
+                >
+                  {item.status}
+                </span>
+                <span class="font-[var(--font-mono)] text-xs text-[var(--ink-subtle)]">
+                  {item.duration}
+                </span>
               </div>
-            </article>
-          {/each}
-        </div>
+
+              <h3 class="mt-2.5 text-base font-semibold text-[var(--ink)]">{item.company}</h3>
+              <p class="mt-0.5 text-sm text-[var(--ink-muted)]">{item.role}</p>
+            </div>
+          </button>
+        {/each}
       </div>
 
-      <!-- Right: Interactive Education & Credentials Timeline -->
-      <div class="lg:col-span-5">
-        <h3 class="text-xl font-semibold text-[var(--ink)]">Education & Credentials</h3>
+      <!-- Active Role Deliverable Inspector -->
+      <article
+        use:spotlight
+        class="interactive-panel rounded-2xl border border-[var(--border)] bg-[var(--surface)]/90 p-6 backdrop-blur-sm sm:p-7 lg:col-span-8"
+      >
+        <div class="relative z-10">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div class="flex items-start gap-3.5">
+              <span class="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--code-bg)] text-[var(--plus)]">
+                <Briefcase class="h-4 w-4" />
+              </span>
+              <div>
+                <h3 class="text-xl font-semibold text-[var(--ink)]">{activeRole.role}</h3>
+                <p class="text-sm font-medium text-[var(--plus-text)]">{activeRole.company}</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-3 text-xs text-[var(--ink-muted)]">
+              <span class="inline-flex items-center gap-1.5">
+                <Calendar class="h-3.5 w-3.5" />
+                {activeRole.duration}
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <MapPin class="h-3.5 w-3.5" />
+                {activeRole.location}
+              </span>
+            </div>
+          </div>
+
+          <p class="mt-4 text-[15px] leading-[1.7] text-[var(--ink-muted)]">{activeRole.summary}</p>
+
+          <ul class="mt-5 space-y-2.5 border-t border-[var(--border)] pt-5 text-[15px] leading-[1.68]">
+            {#each activeRole.highlights as bullet, idx}
+              {@const isHighlighted =
+                selectedSkill !== null && activeRole.skillMap[selectedSkill] === idx}
+              <li
+                class="flex items-start gap-2.5 rounded-lg px-2.5 py-1.5 transition-colors {isHighlighted
+                  ? 'bg-[var(--plus-soft)] text-[var(--ink)]'
+                  : selectedSkill !== null
+                    ? 'text-[var(--ink-subtle)]'
+                    : 'text-[var(--ink-muted)]'}"
+              >
+                <span
+                  class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full {isHighlighted
+                    ? 'bg-[var(--plus)]'
+                    : 'bg-[var(--border-strong)]'}"
+                ></span>
+                <span>{bullet}</span>
+              </li>
+            {/each}
+          </ul>
+
+          <div class="mt-5 flex flex-wrap items-center gap-1.5">
+            {#each activeRole.stack as tag}
+              <button
+                type="button"
+                onclick={() => toggleSkill(tag)}
+                aria-pressed={selectedSkill === tag}
+                class="rounded-full border px-3 py-1 text-xs font-medium transition-colors {selectedSkill === tag
+                  ? 'border-[var(--plus)] bg-[var(--plus-soft)] text-[var(--ink)]'
+                  : 'border-[var(--border)] bg-[var(--code-bg)] text-[var(--ink-muted)] hover:border-[var(--border-strong)] hover:text-[var(--ink)]'}"
+              >
+                {tag}
+              </button>
+            {/each}
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Bottom Band: Balanced Education & Achievements -->
+    <div class="mt-14 grid gap-10 border-t border-[var(--border)] pt-12 lg:grid-cols-2">
+      <!-- Left: Education & Credentials -->
+      <div>
+        <h3 class="text-xl font-semibold text-[var(--ink)]">Education &amp; Credentials</h3>
         <p class="mt-1 text-sm text-[var(--ink-muted)]">Select a credential to inspect details.</p>
 
         <div class="relative mt-6 space-y-3 pl-5 before:absolute before:top-4 before:bottom-4 before:left-1.5 before:w-px before:bg-[var(--border)]">
@@ -134,8 +181,12 @@
                       <GraduationCap class="h-4 w-4" />
                     </span>
                     <div>
-                      <h4 class="text-base font-semibold text-[var(--ink)]">{edu.degree}</h4>
-                      <p class="text-sm font-medium text-[var(--plus)]">{edu.field}</p>
+                      <h4 class="text-base font-semibold text-[var(--ink)]">
+                        {edu.degree}
+                      </h4>
+                      <p class="text-sm font-medium text-[var(--plus-text)]">
+                        {edu.field}
+                      </p>
                     </div>
                   </div>
                   <span class="shrink-0 rounded-full border border-[var(--border)] bg-[var(--code-bg)] px-2.5 py-0.5 font-[var(--font-mono)] text-xs font-medium text-[var(--ink-muted)]">
@@ -159,6 +210,42 @@
                 </div>
               </div>
             </button>
+          {/each}
+        </div>
+      </div>
+
+      <!-- Right: Achievements & Leadership -->
+      <div>
+        <h3 class="text-xl font-semibold text-[var(--ink)]">Achievements &amp; Leadership</h3>
+        <p class="mt-1 text-sm text-[var(--ink-muted)]">Hackathons, campus leadership, and peer mentorship.</p>
+
+        <div class="mt-6 space-y-3">
+          {#each achievements as item}
+            <article
+              use:spotlight
+              class="interactive-panel rounded-2xl border border-[var(--border)] bg-[var(--surface)]/85 p-5 transition-colors hover:border-[var(--border-strong)]"
+            >
+              <div class="relative z-10">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                  <div class="flex items-start gap-3">
+                    <span class="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--code-bg)] text-[var(--plus)]">
+                      <Award class="h-4 w-4" />
+                    </span>
+                    <div>
+                      <h4 class="text-base font-semibold text-[var(--ink)]">{item.title}</h4>
+                      <p class="text-sm font-medium text-[var(--plus-text)]">{item.role}</p>
+                    </div>
+                  </div>
+                  <span class="rounded-full border border-[var(--border)] bg-[var(--code-bg)] px-2.5 py-0.5 font-[var(--font-mono)] text-xs font-medium text-[var(--ink-muted)]">
+                    {item.metric}
+                  </span>
+                </div>
+
+                <p class="mt-3 pl-11 text-sm leading-[1.68] text-[var(--ink-muted)]">
+                  {item.detail}
+                </p>
+              </div>
+            </article>
           {/each}
         </div>
       </div>
