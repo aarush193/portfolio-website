@@ -1,36 +1,39 @@
 <script lang="ts">
-  import { siteConfig } from '$lib/data/site';
-  import { spotlight } from '$lib/actions/spotlight';
-  import { command } from '$lib/stores/command.svelte';
-  import SocialIcon from '$lib/components/SocialIcon.svelte';
-  import { Check, Copy, Mail, MapPin, Send } from '@lucide/svelte';
+  import { siteConfig } from "$lib/data/site";
+  import { spotlight } from "$lib/actions/spotlight";
+  import { command } from "$lib/stores/command.svelte";
+  import SocialIcon from "$lib/components/SocialIcon.svelte";
+  import { Check, Copy, Mail, MapPin, Send } from "@lucide/svelte";
 
-  let name = $state('');
-  let senderEmail = $state('');
-  let message = $state('');
+  let name = $state("");
+  let senderEmail = $state("");
+  let message = $state("");
   let selectedTopic = $state<string | null>(null);
-  let error = $state('');
+  let error = $state("");
   let copied = $state(false);
 
   const topics = [
     {
-      label: 'Full-Stack Role',
-      template: 'Hi Aarush, we are reaching out regarding a Full-Stack / Software Engineer role...'
+      label: "Full-Stack Role",
+      template:
+        "Hi Aarush, we are reaching out regarding a Full-Stack / Software Engineer role...",
     },
     {
-      label: 'Frontend / Svelte',
-      template: 'Hi Aarush, we liked your SvelteKit & TypeScript architecture and would love to connect...'
+      label: "Frontend / Svelte",
+      template:
+        "Hi Aarush, we liked your SvelteKit & TypeScript architecture and would love to connect...",
     },
     {
-      label: 'Collaboration',
-      template: 'Hi Aarush, I would like to discuss collaborating on a web or AI project...'
-    }
+      label: "Collaboration",
+      template:
+        "Hi Aarush, I would like to discuss collaborating on a web or AI project...",
+    },
   ] as const;
 
   const completedFields = $derived(
     (name.trim() ? 1 : 0) +
       (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(senderEmail.trim()) ? 1 : 0) +
-      (message.trim() ? 1 : 0)
+      (message.trim() ? 1 : 0),
   );
 
   function applyTopic(topic: (typeof topics)[number]) {
@@ -67,7 +70,9 @@
     }
 
     const subject = encodeURIComponent(
-      selectedTopic ? `${selectedTopic} — ${name.trim()}` : `Portfolio inquiry from ${name.trim()}`
+      selectedTopic
+        ? `${selectedTopic} — ${name.trim()}`
+        : `Portfolio inquiry from ${name.trim()}`,
     );
     const body = encodeURIComponent(
       `Name: ${name.trim()}\nEmail: ${senderEmail.trim()}\n\n${message.trim()}`,
@@ -81,8 +86,8 @@
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
     <div class="grid gap-10 lg:grid-cols-12">
       <div class="lg:col-span-5">
-        <h2 class="text-3xl font-light tracking-tight text-[var(--ink)] sm:text-4xl">Get in Touch</h2>
-        <p class="mt-3 max-w-[52ch] text-base leading-relaxed text-[var(--ink-muted)]">
+        <h2 class="text-3xl font-medium tracking-tight text-[var(--ink)] sm:text-4xl">Get in Touch</h2>
+        <p class="mt-3 max-w-[52ch] text-base leading-[1.7] text-[var(--ink-muted)]">
           {siteConfig.lookingFor}
         </p>
 
@@ -149,7 +154,9 @@
           class="interactive-panel rounded-2xl border border-[var(--border)] bg-[var(--surface)]/90 p-6 sm:p-8"
         >
           <div class="relative z-10">
-            <div class="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
+            <div
+              class="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-4"
+            >
               <div class="flex flex-wrap gap-1.5">
                 {#each topics as topic}
                   <button
@@ -165,14 +172,17 @@
                 {/each}
               </div>
 
-              <span class="font-[var(--font-mono)] text-[11px] text-[var(--ink-subtle)]">
+              <span class="font-[var(--font-mono)] text-xs text-[var(--ink-subtle)]">
                 {completedFields}/3 ready
               </span>
             </div>
 
             <div class="grid gap-4 sm:grid-cols-2">
               <div>
-                <label for="contact-name" class="block text-xs font-semibold text-[var(--ink)]">
+                <label
+                  for="contact-name"
+                  class="block text-xs font-semibold text-[var(--ink)]"
+                >
                   Your Name
                 </label>
                 <input
@@ -185,7 +195,10 @@
               </div>
 
               <div>
-                <label for="contact-email" class="block text-xs font-semibold text-[var(--ink)]">
+                <label
+                  for="contact-email"
+                  class="block text-xs font-semibold text-[var(--ink)]"
+                >
                   Email Address
                 </label>
                 <input
@@ -199,7 +212,10 @@
             </div>
 
             <div class="mt-4">
-              <label for="contact-message" class="block text-xs font-semibold text-[var(--ink)]">
+              <label
+                for="contact-message"
+                class="block text-xs font-semibold text-[var(--ink)]"
+              >
                 Message
               </label>
               <textarea
@@ -212,7 +228,10 @@
             </div>
 
             {#if error}
-              <p role="alert" class="mt-3 text-xs font-medium text-[var(--danger)]">
+              <p
+                role="alert"
+                class="mt-3 text-xs font-medium text-[var(--danger)]"
+              >
                 {error}
               </p>
             {/if}

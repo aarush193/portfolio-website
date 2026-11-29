@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { projects, type ProjectCategory } from '$lib/data/projects';
-  import { spotlight } from '$lib/actions/spotlight';
-  import ProjectSimulator from '$lib/components/ProjectSimulator.svelte';
-  import SocialIcon from '$lib/components/SocialIcon.svelte';
-  import { ArrowUpRight, ExternalLink } from '@lucide/svelte';
+  import { projects, type ProjectCategory } from "$lib/data/projects";
+  import { spotlight } from "$lib/actions/spotlight";
+  import ProjectSimulator from "$lib/components/ProjectSimulator.svelte";
+  import SocialIcon from "$lib/components/SocialIcon.svelte";
+  import { ArrowUpRight, ExternalLink } from "@lucide/svelte";
 
   let activeFilter = $state<ProjectCategory>("all");
   let expandedSlug = $state<string | null>(null);
@@ -35,8 +35,8 @@
       class="flex flex-col justify-between gap-6 border-b border-[var(--border)] pb-8 md:flex-row md:items-end"
     >
       <div>
-        <h2 class="text-3xl font-light tracking-tight text-[var(--ink)] sm:text-4xl">Selected Work</h2>
-        <p class="mt-2 max-w-[60ch] text-base text-[var(--ink-muted)]">
+        <h2 class="text-3xl font-medium tracking-tight text-[var(--ink)] sm:text-4xl">Selected Work</h2>
+        <p class="mt-2.5 max-w-[60ch] text-base leading-[1.7] text-[var(--ink-muted)]">
           Production systems and full-stack builds. Interact with the live
           sandboxes or open each architectural case study.
         </p>
@@ -53,7 +53,8 @@
             role="tab"
             aria-selected={activeFilter === cat.id}
             onclick={() => (activeFilter = cat.id)}
-            class="rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors {activeFilter === cat.id
+            class="rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors {activeFilter ===
+            cat.id
               ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
               : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'}"
           >
@@ -71,12 +72,14 @@
             use:spotlight
             class="interactive-panel rounded-2xl border border-[var(--border)] bg-[var(--surface)]/85 p-6 backdrop-blur-sm transition-colors hover:border-[var(--border-strong)] sm:p-8"
           >
-            <div class="relative z-10 grid gap-8 lg:grid-cols-12 lg:items-center">
+            <div
+              class="relative z-10 grid gap-8 lg:grid-cols-12 lg:items-center"
+            >
               <div class="lg:col-span-6">
                 <div
                   class="flex flex-wrap items-center gap-2.5 text-xs text-[var(--ink-subtle)]"
                 >
-                  <span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--plus-soft)] px-2.5 py-0.5 font-semibold text-[var(--plus)]">
+                  <span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--plus-soft)] px-2.5 py-0.5 font-semibold text-[var(--plus-text)]">
                     <span class="h-1.5 w-1.5 rounded-full bg-[var(--plus)]"></span>
                     Flagship
                   </span>
@@ -84,10 +87,12 @@
                   <span class="font-[var(--font-mono)]">{project.domain}</span>
                 </div>
 
-                <h3 class="mt-3 text-2xl font-semibold text-[var(--ink)] sm:text-3xl">
+                <h3
+                  class="mt-3 text-2xl font-semibold text-[var(--ink)] sm:text-3xl"
+                >
                   <a
                     href={`/projects/${project.slug}`}
-                    class="transition-colors hover:text-[var(--plus)]"
+                    class="transition-colors hover:text-[var(--plus-text)]"
                   >
                     {project.title}
                   </a>
@@ -96,7 +101,7 @@
                   {project.subtitle}
                 </p>
                 <p
-                  class="mt-4 max-w-[58ch] text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base"
+                  class="mt-4 max-w-[58ch] text-[15px] leading-[1.7] text-[var(--ink-muted)] sm:text-base"
                 >
                   {project.summary}
                 </p>
@@ -104,7 +109,9 @@
                 <ul class="mt-4 space-y-1.5 text-sm text-[var(--ink-muted)]">
                   {#each project.highlights.slice(0, 3) as point}
                     <li class="flex items-start gap-2.5">
-                      <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--plus)]"></span>
+                      <span
+                        class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--plus)]"
+                      ></span>
                       <span>{point}</span>
                     </li>
                   {/each}
@@ -112,7 +119,9 @@
 
                 <div class="mt-5 flex flex-wrap gap-1.5">
                   {#each project.tech as item}
-                    <span class="rounded-full border border-[var(--border)] bg-[var(--code-bg)] px-2.5 py-1 text-xs font-medium text-[var(--ink-muted)]">
+                    <span
+                      class="rounded-full border border-[var(--border)] bg-[var(--code-bg)] px-2.5 py-1 text-xs font-medium text-[var(--ink-muted)]"
+                    >
                       {item}
                     </span>
                   {/each}
@@ -158,17 +167,23 @@
 
     <!-- Secondary Projects Hairline Ledger -->
     {#if archiveProjects.length > 0}
-      <div class="mt-10 divide-y divide-[var(--border)] border-y border-[var(--border)]">
+      <div
+        class="mt-10 divide-y divide-[var(--border)] border-y border-[var(--border)]"
+      >
         {#each archiveProjects as project}
           {@const isExpanded = expandedSlug === project.slug}
-          <article class="transition-colors {isExpanded ? 'bg-[var(--surface)]' : 'hover:bg-[var(--surface)]/50'}">
+          <article
+            class="transition-colors {isExpanded
+              ? 'bg-[var(--surface)]'
+              : 'hover:bg-[var(--surface)]/50'}"
+          >
             <div class="grid gap-6 py-6 lg:grid-cols-12 lg:items-center">
               <div class="lg:col-span-7">
                 <div class="flex flex-wrap items-center gap-2.5">
                   <h3 class="text-lg font-semibold text-[var(--ink)]">
                     <a
                       href={`/projects/${project.slug}`}
-                      class="transition-colors hover:text-[var(--plus)]"
+                      class="transition-colors hover:text-[var(--plus-text)]"
                     >
                       {project.title}
                     </a>
@@ -177,18 +192,20 @@
                     >{project.subtitle}</span
                   >
                   <span
-                    class="font-[var(--font-mono)] text-[11px] text-[var(--ink-subtle)]"
+                    class="font-[var(--font-mono)] text-xs text-[var(--ink-subtle)]"
                     >{project.year}</span
                   >
                 </div>
                 <p
-                  class="mt-2 max-w-[64ch] text-sm leading-relaxed text-[var(--ink-muted)]"
+                  class="mt-2 max-w-[64ch] text-[15px] leading-[1.68] text-[var(--ink-muted)]"
                 >
                   {project.summary}
                 </p>
                 <div class="mt-3 flex flex-wrap items-center gap-1.5">
                   {#each project.tech as item}
-                    <span class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-2.5 py-0.5 text-xs font-medium text-[var(--ink-muted)]">
+                    <span
+                      class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-2.5 py-0.5 text-xs font-medium text-[var(--ink-muted)]"
+                    >
                       {item}
                     </span>
                   {/each}
@@ -211,7 +228,7 @@
                   </button>
 
                   <div class="flex items-center gap-4">
-                    <a href={`/projects/${project.slug}`} class="text-[var(--plus)] hover:underline">
+                    <a href={`/projects/${project.slug}`} class="text-[var(--plus-text)] hover:underline">
                       Case Study
                     </a>
                     <a
@@ -236,9 +253,14 @@
             </div>
 
             {#if isExpanded}
-              <div class="mb-4 rounded-xl border border-[var(--border)] bg-[var(--code-bg)] px-5 py-3.5 text-sm text-[var(--ink-muted)]">
-                <span class="font-semibold text-[var(--ink)]">Key decision:</span>
-                {project.caseStudy.engineeringDecisions[0]?.title} — {project.caseStudy.engineeringDecisions[0]?.detail}
+              <div
+                class="mb-4 rounded-xl border border-[var(--border)] bg-[var(--code-bg)] px-5 py-3.5 text-sm text-[var(--ink-muted)]"
+              >
+                <span class="font-semibold text-[var(--ink)]"
+                  >Key decision:</span
+                >
+                {project.caseStudy.engineeringDecisions[0]?.title} — {project
+                  .caseStudy.engineeringDecisions[0]?.detail}
               </div>
             {/if}
           </article>

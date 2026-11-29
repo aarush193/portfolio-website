@@ -1,19 +1,20 @@
 <script lang="ts">
-  import { siteConfig } from '$lib/data/site';
-  import SocialIcon from '$lib/components/SocialIcon.svelte';
-  import { ArrowUp, Mail } from '@lucide/svelte';
+  import { siteConfig } from "$lib/data/site";
+  import SocialIcon from "$lib/components/SocialIcon.svelte";
+  import { ArrowUp, Mail } from "@lucide/svelte";
 
   function scrollToTop() {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 </script>
 
 <footer class="border-t border-[var(--border)] bg-[var(--surface)]/70 py-8">
-  <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6">
+  <div
+    class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6"
+  >
     <div>
-      <p class="font-[var(--font-display)] text-sm font-bold text-[var(--ink)]">{siteConfig.name}</p>
-      <p class="text-xs text-[var(--ink-muted)]">
-        Built with SvelteKit, Svelte 5, TypeScript, and Tailwind CSS.
+      <p class="font-[var(--font-display)] text-sm font-bold text-[var(--ink)]">
+        {siteConfig.name}
       </p>
     </div>
 
