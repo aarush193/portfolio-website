@@ -201,24 +201,6 @@ kbd {
   will-change: transform;
 }
 
-.scroll-float-layer {
-  will-change: transform;
-}
-
-.scroll-archive-row {
-  transform: translate3d(0, calc(var(--scroll-y, 0) * -5px), 0);
-  transition: background-color 220ms ease;
-  will-change: transform;
-}
-
-.scroll-archive-row-inner {
-  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.scroll-archive-row:hover .scroll-archive-row-inner {
-  transform: translate3d(6px, 0, 0);
-}
-
 /* View transition tuning */
 ::view-transition-old(root),
 ::view-transition-new(root) {

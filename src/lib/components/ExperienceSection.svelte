@@ -1,20 +1,17 @@
 <script lang="ts">
-  import { cubicOut } from 'svelte/easing';
-  import { fade, fly } from 'svelte/transition';
-  import { achievements, education, experience } from '$lib/data/experience';
-  import { scrollMotion } from '$lib/actions/scrollMotion';
-  import { spotlight } from '$lib/actions/spotlight';
-  import { tilt3d } from '$lib/actions/tilt';
+  import { cubicOut } from "svelte/easing";
+  import { fade, fly } from "svelte/transition";
+  import { achievements, education, experience } from "$lib/data/experience";
+  import { scrollMotion } from "$lib/actions/scrollMotion";
+  import { spotlight } from "$lib/actions/spotlight";
+  import { tilt3d } from "$lib/actions/tilt";
   import {
-    Activity,
     Award,
     Briefcase,
     Calendar,
-    CheckCircle2,
     GraduationCap,
     MapPin,
-    Sparkles
-  } from '@lucide/svelte';
+  } from "@lucide/svelte";
 
   let activeRoleIndex = $state(0);
   let selectedSkill = $state<string | null>(null);
@@ -25,7 +22,10 @@
 
   const activeHighlightIndex = $derived.by(() => {
     if (hoveredBulletIndex !== null) return hoveredBulletIndex;
-    if (selectedSkill !== null && activeRole.skillMap[selectedSkill] !== undefined) {
+    if (
+      selectedSkill !== null &&
+      activeRole.skillMap[selectedSkill] !== undefined
+    ) {
       return activeRole.skillMap[selectedSkill];
     }
     return null;
@@ -40,24 +40,6 @@
   function toggleSkill(tag: string) {
     selectedSkill = selectedSkill === tag ? null : tag;
   }
-
-  // Quick milestone badges for CloudplayXP & Radixcube
-  const roleMilestones: Record<
-    string,
-    { label: string; sub: string; bulletIdx: number }[]
-  > = {
-    cloudplayxp: [
-      { label: '800+ Attendees', sub: 'Live Event Ops', bulletIdx: 4 },
-      { label: 'Robo-Arm UI', sub: 'Multi-Event App', bulletIdx: 3 },
-      { label: 'Python Automation', sub: 'Tkinter & Audio', bulletIdx: 2 }
-    ],
-    radixcube: [
-      { label: 'Agile Git Workflows', sub: 'Sprint Delivery', bulletIdx: 3 },
-      { label: 'Responsive UI', sub: 'Mobile & Desktop', bulletIdx: 1 }
-    ]
-  };
-
-  const currentMilestones = $derived(roleMilestones[activeRole.id] ?? []);
 </script>
 
 <section id="experience" class="border-b border-[var(--border)] py-16 sm:py-24">
@@ -110,7 +92,9 @@
               aria-hidden="true"
             >
               {#if isSelected}
-                <span class="absolute inline-flex h-4 w-4 animate-ping rounded-full bg-[var(--plus)] opacity-60"></span>
+                <span
+                  class="absolute inline-flex h-4 w-4 animate-ping rounded-full bg-[var(--plus)] opacity-60"
+                ></span>
               {/if}
               <span
                 class="relative h-2.5 w-2.5 rounded-full border-2 border-[var(--bg)] transition-colors {isSelected
@@ -174,7 +158,9 @@
                   </div>
                 </div>
 
-                <div class="flex flex-wrap gap-3 text-xs text-[var(--ink-muted)]">
+                <div
+                  class="flex flex-wrap gap-3 text-xs text-[var(--ink-muted)]"
+                >
                   <span class="inline-flex items-center gap-1.5">
                     <Calendar class="h-3.5 w-3.5" />
                     {activeRole.duration}
@@ -190,53 +176,33 @@
                 {activeRole.summary}
               </p>
 
-              <!-- Interactive Milestone Telemetry Chips -->
-              {#if currentMilestones.length > 0}
-                <div class="mt-4 flex flex-wrap items-center gap-2 border-t border-[var(--border)] pt-4">
-                  <span class="font-[var(--font-mono)] text-[10px] text-[var(--ink-subtle)] uppercase tracking-wider">
-                    Key Highlights:
-                  </span>
-                  {#each currentMilestones as ms}
-                    {@const isMsActive = activeHighlightIndex === ms.bulletIdx}
-                    <button
-                      type="button"
-                      onpointerenter={() => (hoveredBulletIndex = ms.bulletIdx)}
-                      onpointerleave={() => {
-                        if (hoveredBulletIndex === ms.bulletIdx) hoveredBulletIndex = null;
-                      }}
-                      onclick={() =>
-                        (hoveredBulletIndex = hoveredBulletIndex === ms.bulletIdx ? null : ms.bulletIdx)}
-                      class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs transition-all {isMsActive
-                        ? 'border-[var(--plus)] bg-[var(--plus-soft)] text-[var(--plus-text)] font-medium shadow-sm'
-                        : 'border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--ink-muted)] hover:border-[var(--border-strong)] hover:text-[var(--ink)]'}"
-                    >
-                      <Sparkles class="h-3 w-3 {isMsActive ? 'text-[var(--plus)]' : 'text-[var(--ink-subtle)]'}" />
-                      <span>{ms.label}</span>
-                      <span class="font-[var(--font-mono)] text-[10px] opacity-75">({ms.sub})</span>
-                    </button>
-                  {/each}
-                </div>
-              {/if}
-
-              <!-- Highlights with Magnetic Stack Illumination -->
+              <!-- Highlights with Direct Bullet Hover & Stack Illumination -->
               <ul
-                class="mt-4 space-y-2 border-t border-[var(--border)] pt-4 text-[15px] leading-[1.68]"
+                class="mt-5 space-y-2 border-t border-[var(--border)] pt-5 text-[15px] leading-[1.68]"
               >
                 {#each activeRole.highlights as bullet, idx}
                   {@const isHighlighted = activeHighlightIndex === idx}
                   <li
-                    class="group relative flex items-start gap-2.5 rounded-lg px-2.5 py-2 transition-all duration-200 {isHighlighted
-                      ? 'border-l-2 border-[var(--plus)] bg-[var(--plus-soft)]/90 text-[var(--ink)] font-medium shadow-xs'
+                    onpointerenter={(e) => {
+                      if (e.pointerType !== "touch") hoveredBulletIndex = idx;
+                    }}
+                    onpointerleave={() => {
+                      if (hoveredBulletIndex === idx) hoveredBulletIndex = null;
+                    }}
+                    class="group relative flex items-start gap-2.5 rounded-lg border-l-2 px-2.5 py-2 transition-[transform,background-color,border-color,color,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] {isHighlighted
+                      ? 'translate-x-1 border-[var(--plus)] bg-[var(--plus-soft)]/90 text-[var(--ink)]'
                       : activeHighlightIndex !== null
-                        ? 'text-[var(--ink-subtle)] opacity-55'
-                        : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'}"
+                        ? 'border-transparent text-[var(--ink-subtle)] opacity-60'
+                        : 'border-transparent text-[var(--ink-muted)] hover:text-[var(--ink)]'}"
                   >
                     <span
                       class="mt-2 flex h-2 w-2 shrink-0 items-center justify-center"
                       aria-hidden="true"
                     >
                       {#if isHighlighted}
-                        <span class="absolute h-3 w-3 animate-ping rounded-full bg-[var(--plus)] opacity-70"></span>
+                        <span
+                          class="absolute h-3 w-3 animate-ping rounded-full bg-[var(--plus)] opacity-70"
+                        ></span>
                       {/if}
                       <span
                         class="h-1.5 w-1.5 rounded-full transition-colors {isHighlighted
@@ -245,18 +211,17 @@
                       ></span>
                     </span>
                     <span class="flex-1">{bullet}</span>
-                    {#if isHighlighted}
-                      <span class="shrink-0 font-[var(--font-mono)] text-[10px] font-semibold text-[var(--plus-text)]">
-                        [ACTIVE]
-                      </span>
-                    {/if}
                   </li>
                 {/each}
               </ul>
 
               <!-- Interactive Stack Pills with Live Crosslink -->
-              <div class="mt-5 flex flex-wrap items-center gap-1.5 border-t border-[var(--border)] pt-4">
-                <span class="mr-1 font-[var(--font-mono)] text-[10px] text-[var(--ink-subtle)] uppercase tracking-wider">
+              <div
+                class="mt-5 flex flex-wrap items-center gap-1.5 border-t border-[var(--border)] pt-4"
+              >
+                <span
+                  class="mr-1 font-[var(--font-mono)] text-[10px] text-[var(--ink-subtle)] uppercase tracking-wider"
+                >
                   Stack Map:
                 </span>
                 {#each activeRole.stack as tag}

@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { cubicOut } from 'svelte/easing';
-  import { fade, fly } from 'svelte/transition';
+  import { cubicOut } from "svelte/easing";
+  import { fade, fly } from "svelte/transition";
   import { capabilityDomains } from "$lib/data/experience";
   import { spotlight } from "$lib/actions/spotlight";
   import { tilt3d } from "$lib/actions/tilt";
-  import { ArrowUpRight, Cpu, Layers, ShieldCheck, Terminal } from "@lucide/svelte";
+  import { ArrowUpRight, Cpu, ShieldCheck, Terminal } from "@lucide/svelte";
 
   let selectedDomainId = $state(capabilityDomains[0].id);
   let selectedSkill = $state<string | null>(null);
@@ -32,7 +32,7 @@
       href: "/projects/skillswap",
       label: "SkillSwap Case Study",
       runtime: "Vercel SSR / Node.js 20",
-      guarantee: "Zero Hydration Mismatches"
+      guarantee: "Zero Hydration Mismatches",
     },
     "React 19": {
       detail:
@@ -40,14 +40,15 @@
       href: "/projects/tripplanner-ai",
       label: "TripPlanner Case Study",
       runtime: "React 19 Concurrent Root",
-      guarantee: "Non-blocking UI Transitions"
+      guarantee: "Non-blocking UI Transitions",
     },
-    'SvelteKit / Svelte 5': {
-      detail: 'Runes-driven reactivity, View Transitions, and static prerendering for this portfolio.',
-      href: '/#work',
-      label: 'Explore Work',
-      runtime: 'Svelte 5 Runes & Static SSR',
-      guarantee: 'Sub-50ms Client Hydration'
+    "SvelteKit / Svelte 5": {
+      detail:
+        "Runes-driven reactivity, View Transitions, and static prerendering for this portfolio.",
+      href: "/#work",
+      label: "Explore Work",
+      runtime: "Svelte 5 Runes & Static SSR",
+      guarantee: "Sub-50ms Client Hydration",
     },
     TypeScript: {
       detail:
@@ -55,14 +56,15 @@
       href: "/projects/tripplanner-ai",
       label: "TripPlanner Case Study",
       runtime: "TypeScript 5.8 Strict",
-      guarantee: "End-to-End Type Safety"
+      guarantee: "End-to-End Type Safety",
     },
-    'Framer Motion': {
-      detail: 'Interactive UI transitions and motion choreography in React-based applications.',
-      href: '/#work',
-      label: 'Explore Work',
-      runtime: 'GPU Composited rAF Engine',
-      guarantee: '60fps Spring Physics'
+    "Framer Motion": {
+      detail:
+        "Interactive UI transitions and motion choreography in React-based applications.",
+      href: "/#work",
+      label: "Explore Work",
+      runtime: "GPU Composited rAF Engine",
+      guarantee: "60fps Spring Physics",
     },
     PostgreSQL: {
       detail:
@@ -70,7 +72,7 @@
       href: "/projects/skillswap",
       label: "SkillSwap Case Study",
       runtime: "PostgreSQL 15 / Supabase",
-      guarantee: "ACID Isolation & Row Security"
+      guarantee: "ACID Isolation & Row Security",
     },
     "Supabase (Auth & RLS)": {
       detail:
@@ -78,7 +80,7 @@
       href: "/projects/skillswap",
       label: "SkillSwap Case Study",
       runtime: "Supabase JWT & Edge RPC",
-      guarantee: "Multi-tenant Isolation"
+      guarantee: "Multi-tenant Isolation",
     },
     MongoDB: {
       detail:
@@ -86,7 +88,7 @@
       href: "/#experience",
       label: "Experience",
       runtime: "MongoDB Atlas Cluster",
-      guarantee: "High-throughput Ingestion"
+      guarantee: "High-throughput Ingestion",
     },
     "PL/pgSQL": {
       detail:
@@ -94,7 +96,7 @@
       href: "/projects/skillswap",
       label: "SkillSwap Case Study",
       runtime: "PostgreSQL Server Engine",
-      guarantee: "Zero-overdraft Escrow Lock"
+      guarantee: "Zero-overdraft Escrow Lock",
     },
     SQL: {
       detail:
@@ -102,7 +104,7 @@
       href: "/projects/skillswap",
       label: "SkillSwap Case Study",
       runtime: "Relational Query Planner",
-      guarantee: "Index-scanned Lookups"
+      guarantee: "Index-scanned Lookups",
     },
     "Express.js": {
       detail:
@@ -110,7 +112,7 @@
       href: "/projects/express-gym",
       label: "Express Gym Case Study",
       runtime: "Node.js HTTP Server",
-      guarantee: "Validated Request Boundaries"
+      guarantee: "Validated Request Boundaries",
     },
     "Gemini Vision": {
       detail:
@@ -118,7 +120,7 @@
       href: "/projects/tripplanner-ai",
       label: "TripPlanner Case Study",
       runtime: "Gemini 3.7 Vision API",
-      guarantee: "Structured Schema Extraction"
+      guarantee: "Structured Schema Extraction",
     },
     "2-Opt Local Search": {
       detail:
@@ -126,7 +128,7 @@
       href: "/projects/tripplanner-ai",
       label: "TripPlanner Case Study",
       runtime: "Pure TypeScript Engine",
-      guarantee: "Deterministic Convergence"
+      guarantee: "Deterministic Convergence",
     },
     "K-Means / Medoids": {
       detail:
@@ -134,7 +136,7 @@
       href: "/projects/tripplanner-ai",
       label: "TripPlanner Case Study",
       runtime: "Geospatial Distance Core",
-      guarantee: "Balanced Stop Allocation"
+      guarantee: "Balanced Stop Allocation",
     },
     Python: {
       detail:
@@ -142,7 +144,7 @@
       href: "/#experience",
       label: "Experience",
       runtime: "Python 3.11 Runtime",
-      guarantee: "Automated Hardware Flashing"
+      guarantee: "Automated Hardware Flashing",
     },
     Tkinter: {
       detail:
@@ -150,7 +152,7 @@
       href: "/#experience",
       label: "Experience",
       runtime: "Tk Desktop Windowing",
-      guarantee: "Instant Operator Workflow"
+      guarantee: "Instant Operator Workflow",
     },
     "Blender 3D": {
       detail:
@@ -158,7 +160,7 @@
       href: "/#experience",
       label: "Experience",
       runtime: "Blender 4.x Mesh Pipeline",
-      guarantee: "Optimized WebGL Geometry"
+      guarantee: "Optimized WebGL Geometry",
     },
     "Claude Code": {
       detail:
@@ -166,7 +168,7 @@
       href: "/#capabilities",
       label: "Capabilities",
       runtime: "Agentic Developer Harness",
-      guarantee: "Architectural Verification"
+      guarantee: "Architectural Verification",
     },
     "OpenAI Codex": {
       detail:
@@ -174,7 +176,7 @@
       href: "/#capabilities",
       label: "Capabilities",
       runtime: "LLM Completion Engine",
-      guarantee: "Rapid Prototyping"
+      guarantee: "Rapid Prototyping",
     },
     Antigravity: {
       detail:
@@ -182,7 +184,7 @@
       href: "/#capabilities",
       label: "Capabilities",
       runtime: "Multi-Agent System Harness",
-      guarantee: "End-to-End Orchestration"
+      guarantee: "End-to-End Orchestration",
     },
   };
 
@@ -268,7 +270,9 @@
                 <h3 class="text-2xl font-semibold text-[var(--ink)]">
                   {selectedDomain.name}
                 </h3>
-                <span class="rounded bg-[var(--plus-soft)] px-2.5 py-0.5 font-[var(--font-mono)] text-[11px] font-semibold text-[var(--plus-text)]">
+                <span
+                  class="rounded bg-[var(--plus-soft)] px-2.5 py-0.5 font-[var(--font-mono)] text-[11px] font-semibold text-[var(--plus-text)]"
+                >
                   {selectedDomain.skills.length} TECHNOLOGIES
                 </span>
               </div>
@@ -311,16 +315,26 @@
                     class="rounded-xl border border-[var(--border-strong)] bg-[var(--surface-elevated)] p-4 shadow-xs"
                   >
                     <!-- Telemetry Header -->
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-2.5">
+                    <div
+                      class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-2.5"
+                    >
                       <div class="flex items-center gap-2">
                         <span class="flex h-2 w-2 items-center justify-center">
-                          <span class="absolute h-3 w-3 animate-ping rounded-full bg-[var(--status)] opacity-70"></span>
-                          <span class="relative h-2 w-2 rounded-full bg-[var(--status)]"></span>
+                          <span
+                            class="absolute h-3 w-3 animate-ping rounded-full bg-[var(--status)] opacity-70"
+                          ></span>
+                          <span
+                            class="relative h-2 w-2 rounded-full bg-[var(--status)]"
+                          ></span>
                         </span>
-                        <span class="font-[var(--font-display)] text-sm font-bold text-[var(--ink)]">
+                        <span
+                          class="font-[var(--font-display)] text-sm font-bold text-[var(--ink)]"
+                        >
                           {activeInspectSkill}
                         </span>
-                        <span class="rounded bg-[var(--status-soft)] px-2 py-0.5 font-[var(--font-mono)] text-[10px] font-semibold text-[var(--status)]">
+                        <span
+                          class="rounded bg-[var(--status-soft)] px-2 py-0.5 font-[var(--font-mono)] text-[10px] font-semibold text-[var(--status)]"
+                        >
                           PRODUCTION VERIFIED
                         </span>
                       </div>
@@ -335,33 +349,51 @@
                     </div>
 
                     <!-- Telemetry Description -->
-                    <p class="mt-2.5 text-sm leading-relaxed text-[var(--ink-muted)]">
+                    <p
+                      class="mt-2.5 text-sm leading-relaxed text-[var(--ink-muted)]"
+                    >
                       {activeSkillNote.detail}
                     </p>
 
                     <!-- Telemetry Metrics Bar -->
-                    <div class="mt-3 flex flex-wrap items-center gap-2 font-[var(--font-mono)] text-[11px]">
-                      <span class="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-[var(--ink-subtle)]">
+                    <div
+                      class="mt-3 flex flex-wrap items-center gap-2 font-[var(--font-mono)] text-[11px]"
+                    >
+                      <span
+                        class="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-[var(--ink-subtle)]"
+                      >
                         <Cpu class="h-3 w-3 text-[var(--plus)]" />
                         <span>{activeSkillNote.runtime}</span>
                       </span>
-                      <span class="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-[var(--ink-subtle)]">
+                      <span
+                        class="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-[var(--ink-subtle)]"
+                      >
                         <ShieldCheck class="h-3 w-3 text-[var(--status)]" />
                         <span>{activeSkillNote.guarantee}</span>
                       </span>
                     </div>
                   </div>
                 {:else if activeInspectSkill}
-                  <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-4">
+                  <div
+                    class="rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-4"
+                  >
                     <p class="text-sm text-[var(--ink-muted)]">
-                      <span class="font-semibold text-[var(--ink)]">{activeInspectSkill}:</span>
-                      Active component of the core {selectedDomain.name.toLowerCase()} architecture.
+                      <span class="font-semibold text-[var(--ink)]"
+                        >{activeInspectSkill}:</span
+                      >
+                      Active component of the core {selectedDomain.name.toLowerCase()}
+                      architecture.
                     </p>
                   </div>
                 {:else}
-                  <div class="flex items-center gap-2.5 text-xs text-[var(--ink-subtle)]">
+                  <div
+                    class="flex items-center gap-2.5 text-xs text-[var(--ink-subtle)]"
+                  >
                     <Terminal class="h-4 w-4 text-[var(--plus)]" />
-                    <span>Hover or click any technology above to inspect its runtime specs, guarantees, and production case study.</span>
+                    <span
+                      >Hover or click any technology above to inspect its
+                      runtime specs, guarantees, and production case study.</span
+                    >
                   </div>
                 {/if}
               </div>

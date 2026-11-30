@@ -70,7 +70,7 @@ export const experience: ExperienceItem[] = [
     role: 'Front-End Development Intern',
     company: 'Radixcube Solutions Pvt. Ltd.',
     status: 'Prior',
-    duration: '3 Months',
+    duration: '09/2024 – 11/2024',
     location: 'Hybrid / Remote',
     summary:
       'Built responsive web interfaces and collaborated in agile Git workflows during a three-month front-end engineering internship.',

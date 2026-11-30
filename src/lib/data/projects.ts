@@ -22,10 +22,6 @@ export interface ProjectItem {
   category: Exclude<ProjectCategory, 'all'>;
   flagship: boolean;
   year: string;
-  accent: {
-    light: string;
-    dark: string;
-  };
   summary: string;
   highlights: string[];
   tech: string[];
@@ -45,7 +41,6 @@ export const projects: ProjectItem[] = [
     category: 'ai',
     flagship: true,
     year: '2026',
-    accent: { light: '#4F46E5', dark: '#818CF8' },
     domain: 'trip-planner-orpin-omega.vercel.app',
     summary:
       'Multimodal itinerary planner engineered with Next.js 16, React 19, and TypeScript. Extracts landmarks and categories from uploaded screenshots via Google Gemini 3.7 Vision, then optimizes multi-day travel routes using geospatial clustering.',
@@ -98,7 +93,6 @@ export const projects: ProjectItem[] = [
     category: 'fullstack',
     flagship: true,
     year: '2026',
-    accent: { light: '#0D9488', dark: '#2DD4BF' },
     domain: 'skillswap-orcin-psi.vercel.app',
     summary:
       'Full-stack collaborative time-bank platform where members trade mentoring and technical sessions using Time Credits. Built on Next.js 16 SSR and PostgreSQL RPC functions to guarantee atomic escrow locks and zero-overdraft settlements.',
@@ -150,7 +144,6 @@ export const projects: ProjectItem[] = [
     category: 'frontend',
     flagship: false,
     year: '2025',
-    accent: { light: '#C2410C', dark: '#FB923C' },
     domain: 'express-html-site.onrender.com',
     summary:
       'Responsive multi-page fitness platform powered by Node.js and Express.js with structured route handlers, static asset serving, contact validation, and interactive FAQ components.',
@@ -193,7 +186,6 @@ export const projects: ProjectItem[] = [
     category: 'frontend',
     flagship: false,
     year: '2025',
-    accent: { light: '#4338CA', dark: '#818CF8' },
     domain: 'todo-list-xi-fawn.vercel.app',
     summary:
       'Task manager supporting complete CRUD operations, nested subtasks, real-time search filtering, priority sorting, and durable LocalStorage synchronization.',
@@ -235,7 +227,6 @@ export const projects: ProjectItem[] = [
     category: 'frontend',
     flagship: false,
     year: '2025',
-    accent: { light: '#B45309', dark: '#FBBF24' },
     domain: 'notes-app-react-kappa-blue.vercel.app',
     summary:
       'Modular note-taking workspace built with React Hooks, instant keyword search, clean card composition, and persistent LocalStorage caching.',

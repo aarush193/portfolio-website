@@ -256,56 +256,47 @@
                     </div>
                   </div>
 
-                  <div class="flex shrink-0 items-center gap-2.5 pt-1">
+                  <div class="shrink-0 pt-1">
                     <span class="font-[var(--font-mono)] text-xs text-[var(--ink-subtle)]">{project.year}</span>
-                    <span
-                      class="inline-flex h-7 w-7 items-center justify-center rounded-full border transition-all duration-300 {isActive
-                        ? 'translate-x-0.5 -translate-y-0.5 border-[var(--plus)]/50 bg-[var(--plus-soft)] text-[var(--plus-text)]'
-                        : 'border-[var(--border)] text-[var(--ink-subtle)]'}"
-                      aria-hidden="true"
-                    >
-                      <ArrowUpRight class="h-3.5 w-3.5" />
-                    </span>
                   </div>
                 </div>
 
-                <!-- Stack Tags + Action Links Row -->
-                <div class="mt-4 flex flex-wrap items-center justify-between gap-3 pl-7">
-                  <div class="flex flex-wrap gap-1.5">
-                    {#each project.tech.slice(0, 4) as item}
-                      <span class="rounded-full border border-[var(--border)] bg-[var(--code-bg)] px-2.5 py-0.5 text-xs font-medium text-[var(--ink-muted)]">
-                        {item}
-                      </span>
-                    {/each}
-                  </div>
+                <!-- Stack Tags -->
+                <div class="mt-4 flex flex-wrap gap-1.5 pl-7">
+                  {#each project.tech.slice(0, 4) as item}
+                    <span class="rounded-full border border-[var(--border)] bg-[var(--code-bg)] px-2.5 py-0.5 text-xs font-medium text-[var(--ink-muted)]">
+                      {item}
+                    </span>
+                  {/each}
+                </div>
 
-                  <div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
-                    <a
-                      href={`/projects/${project.slug}`}
-                      class="inline-flex items-center gap-1 text-[var(--plus-text)] hover:underline"
-                    >
-                      Case Study
-                      <ArrowUpRight class="h-3.5 w-3.5" />
-                    </a>
-                    <a
-                      href={project.demo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="inline-flex items-center gap-1 text-[var(--ink)] hover:underline"
-                    >
-                      Live App
-                      <ExternalLink class="h-3 w-3" />
-                    </a>
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="inline-flex items-center gap-1 text-[var(--ink-muted)] hover:text-[var(--ink)]"
-                    >
-                      <SocialIcon name="github" class="h-3.5 w-3.5" />
-                      Source
-                    </a>
-                  </div>
+                <!-- Action Links Row (aligned at bottom) -->
+                <div class="mt-4 flex flex-wrap items-center gap-4 border-t border-[var(--border)]/60 pt-3 pl-7 text-xs font-semibold">
+                  <a
+                    href={`/projects/${project.slug}`}
+                    class="inline-flex items-center gap-1 text-[var(--plus-text)] hover:underline"
+                  >
+                    Case Study
+                    <ArrowUpRight class="h-3.5 w-3.5" />
+                  </a>
+                  <a
+                    href={project.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 text-[var(--ink)] hover:underline"
+                  >
+                    Live App
+                    <ExternalLink class="h-3 w-3" />
+                  </a>
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                  >
+                    <SocialIcon name="github" class="h-3.5 w-3.5" />
+                    Source
+                  </a>
                 </div>
 
                 <!-- Mobile & Tablet Inline UI Miniature Preview -->

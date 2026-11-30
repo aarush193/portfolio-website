@@ -69,38 +69,16 @@
         id: "act-toggle-theme",
         label:
           theme.current === "dark"
-            ? "Switch to Studio Light theme"
-            : "Switch to Obsidian Dark theme",
+            ? "Switch to Light theme"
+            : "Switch to Dark theme",
         hint: "Appearance",
         group: "Actions",
         run: () => {
           theme.toggle();
           command.notify(
-            `Switched to ${theme.current === "dark" ? "Obsidian Dark" : "Studio Light"}`,
+            `Switched to ${theme.current === "dark" ? "Dark" : "Light"} theme`,
           );
           command.closePalette();
-        },
-      },
-      {
-        id: "act-playground-trip",
-        label: "Inspect TripPlanner AI in Hero Workbench",
-        hint: "Interactive trace",
-        group: "Actions",
-        run: () => {
-          command.selectSystem("tripplanner");
-          command.closePalette();
-          goto("/#hero-playground");
-        },
-      },
-      {
-        id: "act-playground-skillswap",
-        label: "Inspect SkillSwap Ledger in Hero Workbench",
-        hint: "Interactive trace",
-        group: "Actions",
-        run: () => {
-          command.selectSystem("skillswap");
-          command.closePalette();
-          goto("/#hero-playground");
         },
       },
       {

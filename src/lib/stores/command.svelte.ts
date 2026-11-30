@@ -1,9 +1,6 @@
-export type PlaygroundTarget = 'tripplanner' | 'skillswap';
-
 class CommandState {
   open = $state(false);
   toast = $state<string | null>(null);
-  activeSystem = $state<PlaygroundTarget>('tripplanner');
   private toastTimer: ReturnType<typeof setTimeout> | null = null;
 
   openPalette() {
@@ -24,10 +21,6 @@ class CommandState {
     this.toastTimer = setTimeout(() => {
       this.toast = null;
     }, 2400);
-  }
-
-  selectSystem(target: PlaygroundTarget) {
-    this.activeSystem = target;
   }
 }
 
