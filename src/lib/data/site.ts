@@ -1,15 +1,15 @@
 export const siteConfig = {
   name: 'Aarush Solomon',
-  role: 'Full-Stack Web Developer',
+  role: 'Full-Stack Developer',
   location: 'Faridabad, India',
-  availability: 'Intern @ CloudplayXP · Open to Full-Time Roles',
+  availability: 'Open to Full-Time Software & Full-Stack Roles',
   email: 'aarushsolomon193@gmail.com',
   github: 'https://github.com/aarush193',
   linkedin: 'https://www.linkedin.com/in/aarush-solomon-217148372',
   url: 'https://aarush-solomon.vercel.app',
-  headline: 'I engineer full-stack web apps with verifiable state and practical AI.',
+  headline: 'Aarush Solomon | Full-Stack Developer Portfolio',
   summary:
-    'Computer Science graduate (B.Tech 2025) and Full Stack Intern at CloudplayXP. Building Next.js, TypeScript, Node.js, PostgreSQL, MongoDB, and Python automation systems with transactional workflows and multimodal AI.',
+    "I'm a Computer Science graduate working as a Full-Stack Web Developer Intern at CloudplayXP in Faridabad. I build web apps, AI workflows, and Python automation tools with Next.js, React, TypeScript, Node.js, PostgreSQL, and MongoDB.",
   lookingFor:
     'Actively seeking entry-level Full-Stack, Frontend, or Software Engineer opportunities to build dependable, user-centered software in collaborative engineering teams.',
   navLinks: [

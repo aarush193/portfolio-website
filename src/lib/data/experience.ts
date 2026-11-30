@@ -48,10 +48,11 @@ export const experience: ExperienceItem[] = [
     summary:
       'Building AI-powered event web platforms, interactive 3D browser experiences, and Python desktop automation tools across full-stack production deployments.',
     highlights: [
-      'Revamped an existing AI-powered photobooth platform with Next.js, React, TypeScript, and MongoDB—redesigning workflows, building a live event owner monitoring dashboard, and implementing a multi-layout AI generation API.',
+      'Revamped an existing AI-powered photobooth platform with Next.js, React, TypeScript, and MongoDB, redesigning workflows, building a live event owner monitoring dashboard, and implementing a multi-layout AI generation API.',
       'Built and deployed an interactive corporate training game using Next.js, React, HTML, CSS, and JavaScript featuring drag-and-drop simulation gameplay, Blender 3D assets, and AI-generated voice prompts.',
       'Created a Python desktop application with Tkinter to automate magnet flashing and music uploads with automatic audio-to-MP3 conversion, link-based audio handling, and manual trimming.',
-      'Managed live AI photobooth operations at a ~800-attendee corporate event—coordinating team workflows, registration-ID photo tracking, and real-time backend mismatch debugging.'
+      'Developed the front-end design for a robo-arm app which is being used in multiple events.',
+      'Managed live AI photobooth operations at a ~800-attendee corporate event, coordinating team workflows, registration-ID photo tracking, and real-time backend mismatch debugging.'
     ],
     stack: ['Next.js', 'React', 'TypeScript', 'MongoDB', 'Python', 'Tkinter', 'Blender 3D'],
     skillMap: {
