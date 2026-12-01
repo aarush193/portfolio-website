@@ -226,9 +226,9 @@
                 if (e.pointerType !== 'touch') selectedSlug = project.slug;
               }}
               onfocusin={() => (selectedSlug = project.slug)}
-              class="interactive-panel work-row rounded-2xl border p-5 backdrop-blur-sm transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:p-6 {isActive
+              class="interactive-panel work-row rounded-2xl border p-5 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:p-6 {isActive
                 ? 'border-[var(--plus)]/70 bg-[var(--surface)] shadow-[var(--shadow-elevated)] lg:-translate-x-1.5'
-                : 'border-[var(--border)] bg-[var(--surface)]/55 hover:border-[var(--border-strong)] hover:bg-[var(--surface)] lg:hover:-translate-x-1'}"
+                : 'border-[var(--border)] bg-[var(--surface)]/75 hover:border-[var(--border-strong)] hover:bg-[var(--surface)] lg:hover:-translate-x-1'}"
             >
               <div class="relative z-10">
                 <!-- Line 1: Index + Title + Year + Arrow -->

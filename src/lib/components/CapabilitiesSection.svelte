@@ -260,11 +260,12 @@
         use:tilt3d={1.8}
         class="interactive-panel mono-grid rounded-2xl border border-[var(--border)] bg-[var(--surface)]/90 p-6 sm:p-8 lg:col-span-7 shadow-[var(--shadow-elevated)]"
       >
-        <div class="relative z-10">
+        <div class="relative z-10 grid">
           {#key selectedDomain.id}
             <div
-              in:fly={{ y: 8, duration: 220, easing: cubicOut }}
-              out:fade={{ duration: 110 }}
+              class="col-start-1 row-start-1"
+              in:fly={{ y: 8, duration: 220, delay: 40, easing: cubicOut }}
+              out:fade={{ duration: 130 }}
             >
               <div class="flex items-center justify-between gap-3">
                 <h3 class="text-2xl font-semibold text-[var(--ink)]">
@@ -291,111 +292,124 @@
                   {@const isInspected = isSelected || isHovered}
                   <button
                     type="button"
-                    onpointerenter={() => (hoveredSkill = skill)}
+                    onpointerenter={(e) => {
+                      if (e.pointerType !== 'touch') hoveredSkill = skill;
+                    }}
                     onpointerleave={() => {
+                      if (hoveredSkill === skill) hoveredSkill = null;
+                    }}
+                    onfocusin={() => (hoveredSkill = skill)}
+                    onfocusout={() => {
                       if (hoveredSkill === skill) hoveredSkill = null;
                     }}
                     onclick={() =>
                       (selectedSkill = selectedSkill === skill ? null : skill)}
                     aria-pressed={isSelected}
-                    class="rounded-full border px-3.5 py-1.5 text-sm font-medium transition-all duration-200 {isInspected
-                      ? 'border-[var(--plus)] bg-[var(--plus)] text-white shadow-xs scale-[1.04]'
-                      : 'border-[var(--border)] bg-[var(--code-bg)] text-[var(--ink)] hover:border-[var(--border-strong)] hover:scale-[1.02]'}"
+                    class="rounded-full border px-3.5 py-1.5 text-sm font-medium transition-[transform,background-color,border-color,color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] {isInspected
+                      ? '-translate-y-0.5 border-[var(--plus)] bg-[var(--plus)] text-white shadow-xs'
+                      : 'border-[var(--border)] bg-[var(--code-bg)] text-[var(--ink)] hover:-translate-y-0.5 hover:border-[var(--border-strong)]'}"
                   >
                     {skill}
                   </button>
                 {/each}
               </div>
 
-              <!-- High-Tech System Telemetry HUD -->
-              <div class="mt-6 border-t border-[var(--border)] pt-5">
-                {#if activeSkillNote && activeInspectSkill}
+              <!-- High-Tech System Telemetry HUD (overlapping grid prevents bounce & enables clean fade-out) -->
+              <div class="mt-6 grid min-h-[126px] items-start border-t border-[var(--border)] pt-5">
+                {#key activeInspectSkill ?? 'idle'}
                   <div
-                    in:fly={{ y: 6, duration: 180, easing: cubicOut }}
-                    class="rounded-xl border border-[var(--border-strong)] bg-[var(--surface-elevated)] p-4 shadow-xs"
+                    class="col-start-1 row-start-1"
+                    in:fly={{ y: 6, duration: 200, delay: 25, easing: cubicOut }}
+                    out:fade={{ duration: 120 }}
                   >
-                    <!-- Telemetry Header -->
-                    <div
-                      class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-2.5"
-                    >
-                      <div class="flex items-center gap-2">
-                        <span class="flex h-2 w-2 items-center justify-center">
-                          <span
-                            class="absolute h-3 w-3 animate-ping rounded-full bg-[var(--status)] opacity-70"
-                          ></span>
-                          <span
-                            class="relative h-2 w-2 rounded-full bg-[var(--status)]"
-                          ></span>
-                        </span>
-                        <span
-                          class="font-[var(--font-display)] text-sm font-bold text-[var(--ink)]"
+                    {#if activeSkillNote && activeInspectSkill}
+                      <div
+                        class="rounded-xl border border-[var(--border-strong)] bg-[var(--surface-elevated)] p-4 shadow-xs"
+                      >
+                        <!-- Telemetry Header -->
+                        <div
+                          class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-2.5"
                         >
-                          {activeInspectSkill}
-                        </span>
-                        <span
-                          class="rounded bg-[var(--status-soft)] px-2 py-0.5 font-[var(--font-mono)] text-[10px] font-semibold text-[var(--status)]"
+                          <div class="flex items-center gap-2">
+                            <span class="relative flex h-2 w-2 items-center justify-center">
+                              <span
+                                class="absolute h-3 w-3 animate-ping rounded-full bg-[var(--status)] opacity-70"
+                              ></span>
+                              <span
+                                class="relative h-2 w-2 rounded-full bg-[var(--status)]"
+                              ></span>
+                            </span>
+                            <span
+                              class="font-[var(--font-display)] text-sm font-bold text-[var(--ink)]"
+                            >
+                              {activeInspectSkill}
+                            </span>
+                            <span
+                              class="rounded bg-[var(--status-soft)] px-2 py-0.5 font-[var(--font-mono)] text-[10px] font-semibold text-[var(--status)]"
+                            >
+                              PRODUCTION VERIFIED
+                            </span>
+                          </div>
+
+                          <a
+                            href={activeSkillNote.href}
+                            class="inline-flex items-center gap-1 font-[var(--font-mono)] text-xs font-semibold text-[var(--plus-text)] transition-colors hover:underline"
+                          >
+                            {activeSkillNote.label}
+                            <ArrowUpRight class="h-3.5 w-3.5" />
+                          </a>
+                        </div>
+
+                        <!-- Telemetry Description -->
+                        <p
+                          class="mt-2.5 text-sm leading-relaxed text-[var(--ink-muted)]"
                         >
-                          PRODUCTION VERIFIED
-                        </span>
+                          {activeSkillNote.detail}
+                        </p>
+
+                        <!-- Telemetry Metrics Bar -->
+                        <div
+                          class="mt-3 flex flex-wrap items-center gap-2 font-[var(--font-mono)] text-[11px]"
+                        >
+                          <span
+                            class="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-[var(--ink-subtle)]"
+                          >
+                            <Cpu class="h-3 w-3 text-[var(--plus)]" />
+                            <span>{activeSkillNote.runtime}</span>
+                          </span>
+                          <span
+                            class="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-[var(--ink-subtle)]"
+                          >
+                            <ShieldCheck class="h-3 w-3 text-[var(--status)]" />
+                            <span>{activeSkillNote.guarantee}</span>
+                          </span>
+                        </div>
                       </div>
-
-                      <a
-                        href={activeSkillNote.href}
-                        class="inline-flex items-center gap-1 font-[var(--font-mono)] text-xs font-semibold text-[var(--plus-text)] transition-colors hover:underline"
+                    {:else if activeInspectSkill}
+                      <div
+                        class="rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-4"
                       >
-                        {activeSkillNote.label}
-                        <ArrowUpRight class="h-3.5 w-3.5" />
-                      </a>
-                    </div>
-
-                    <!-- Telemetry Description -->
-                    <p
-                      class="mt-2.5 text-sm leading-relaxed text-[var(--ink-muted)]"
-                    >
-                      {activeSkillNote.detail}
-                    </p>
-
-                    <!-- Telemetry Metrics Bar -->
-                    <div
-                      class="mt-3 flex flex-wrap items-center gap-2 font-[var(--font-mono)] text-[11px]"
-                    >
-                      <span
-                        class="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-[var(--ink-subtle)]"
+                        <p class="text-sm text-[var(--ink-muted)]">
+                          <span class="font-semibold text-[var(--ink)]"
+                            >{activeInspectSkill}:</span
+                          >
+                          Active component of the core {selectedDomain.name.toLowerCase()}
+                          architecture.
+                        </p>
+                      </div>
+                    {:else}
+                      <div
+                        class="flex items-center gap-2.5 py-2 text-xs text-[var(--ink-subtle)]"
                       >
-                        <Cpu class="h-3 w-3 text-[var(--plus)]" />
-                        <span>{activeSkillNote.runtime}</span>
-                      </span>
-                      <span
-                        class="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-[var(--ink-subtle)]"
-                      >
-                        <ShieldCheck class="h-3 w-3 text-[var(--status)]" />
-                        <span>{activeSkillNote.guarantee}</span>
-                      </span>
-                    </div>
+                        <Terminal class="h-4 w-4 shrink-0 text-[var(--plus)]" />
+                        <span
+                          >Hover or click any technology above to inspect its
+                          runtime specs, guarantees, and production case study.</span
+                        >
+                      </div>
+                    {/if}
                   </div>
-                {:else if activeInspectSkill}
-                  <div
-                    class="rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-4"
-                  >
-                    <p class="text-sm text-[var(--ink-muted)]">
-                      <span class="font-semibold text-[var(--ink)]"
-                        >{activeInspectSkill}:</span
-                      >
-                      Active component of the core {selectedDomain.name.toLowerCase()}
-                      architecture.
-                    </p>
-                  </div>
-                {:else}
-                  <div
-                    class="flex items-center gap-2.5 text-xs text-[var(--ink-subtle)]"
-                  >
-                    <Terminal class="h-4 w-4 text-[var(--plus)]" />
-                    <span
-                      >Hover or click any technology above to inspect its
-                      runtime specs, guarantees, and production case study.</span
-                    >
-                  </div>
-                {/if}
+                {/key}
               </div>
             </div>
           {/key}

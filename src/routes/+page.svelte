@@ -9,6 +9,14 @@
 
   const pageTitle = `${siteConfig.name} — ${siteConfig.role}`;
 
+  $effect(() => {
+    if (window.location.hash) {
+      const id = window.location.hash.slice(1);
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+      history.replaceState(null, '', '/');
+    }
+  });
+
   const structuredData = buildJsonLdScript({
     '@context': 'https://schema.org',
     '@graph': [

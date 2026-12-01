@@ -27,7 +27,7 @@ export function tilt3d(node: HTMLElement, maxDeg = 2.5) {
     if (hovering || Math.abs(targetRx - rx) > 0.01 || Math.abs(targetRy - ry) > 0.01) {
       rafId = requestAnimationFrame(animate);
     } else {
-      node.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+      node.style.transform = '';
     }
   };
 

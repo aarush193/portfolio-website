@@ -192,13 +192,11 @@ kbd {
 }
 
 .scroll-card {
-  transform: translate3d(0, calc(var(--scroll-y, 0) * -10px), 0)
-    scale(calc(1 - var(--scroll-abs, 0) * 0.025));
+  transform: translateY(calc(var(--scroll-y, 0) * -8px));
   transition:
     border-color 280ms ease,
     background-color 280ms ease,
     box-shadow 280ms ease;
-  will-change: transform;
 }
 
 /* View transition tuning */

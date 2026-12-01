@@ -4,11 +4,13 @@
   import { achievements, education, experience } from "$lib/data/experience";
   import { scrollMotion } from "$lib/actions/scrollMotion";
   import { spotlight } from "$lib/actions/spotlight";
-  import { tilt3d } from "$lib/actions/tilt";
+  import { command } from "$lib/stores/command.svelte";
   import {
     Award,
     Briefcase,
     Calendar,
+    Check,
+    Copy,
     GraduationCap,
     MapPin,
   } from "@lucide/svelte";
@@ -17,6 +19,7 @@
   let selectedSkill = $state<string | null>(null);
   let hoveredBulletIndex = $state<number | null>(null);
   let activeEduIndex = $state(0);
+  let copiedHighlights = $state(false);
 
   const activeRole = $derived(experience[activeRoleIndex] ?? experience[0]);
 
@@ -35,10 +38,23 @@
     activeRoleIndex = idx;
     selectedSkill = null;
     hoveredBulletIndex = null;
+    copiedHighlights = false;
   }
 
   function toggleSkill(tag: string) {
     selectedSkill = selectedSkill === tag ? null : tag;
+  }
+
+  async function copyHighlights() {
+    const plain = activeRole.highlights.map((b) => `- ${b}`).join("\n");
+    try {
+      await navigator.clipboard.writeText(plain);
+      copiedHighlights = true;
+      command.notify("Copied highlights");
+      setTimeout(() => (copiedHighlights = false), 1800);
+    } catch {
+      command.notify("Copy failed");
+    }
   }
 </script>
 
@@ -132,8 +148,7 @@
       <!-- Active Role Deliverable Inspector -->
       <article
         use:spotlight
-        use:tilt3d={1.8}
-        class="interactive-panel rounded-2xl border border-[var(--border)] bg-[var(--surface)]/90 p-6 backdrop-blur-sm sm:p-7 lg:col-span-8 shadow-[var(--shadow-elevated)]"
+        class="interactive-panel rounded-2xl border border-[var(--border)] bg-[var(--surface)]/95 p-6 shadow-[var(--shadow-elevated)] sm:p-7 lg:col-span-8"
       >
         <div class="relative z-10">
           {#key activeRole.id}
@@ -189,14 +204,14 @@
                     onpointerleave={() => {
                       if (hoveredBulletIndex === idx) hoveredBulletIndex = null;
                     }}
-                    class="group relative flex items-start gap-2.5 rounded-lg border-l-2 px-2.5 py-2 transition-[transform,background-color,border-color,color,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] {isHighlighted
+                    class="group relative rounded-lg border-l-2 py-2 pr-2.5 pl-7 transition-[transform,background-color,border-color,color,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] {isHighlighted
                       ? 'translate-x-1 border-[var(--plus)] bg-[var(--plus-soft)]/90 text-[var(--ink)]'
                       : activeHighlightIndex !== null
                         ? 'border-transparent text-[var(--ink-subtle)] opacity-60'
                         : 'border-transparent text-[var(--ink-muted)] hover:text-[var(--ink)]'}"
                   >
                     <span
-                      class="mt-2 flex h-2 w-2 shrink-0 items-center justify-center"
+                      class="pointer-events-none absolute top-[15px] left-2.5 flex h-2 w-2 select-none items-center justify-center"
                       aria-hidden="true"
                     >
                       {#if isHighlighted}
@@ -210,7 +225,7 @@
                           : 'bg-[var(--border-strong)]'}"
                       ></span>
                     </span>
-                    <span class="flex-1">{bullet}</span>
+                    {bullet}
                   </li>
                 {/each}
               </ul>
@@ -241,6 +256,20 @@
                     {tag}
                   </button>
                 {/each}
+
+                <button
+                  type="button"
+                  onclick={copyHighlights}
+                  class="ml-auto inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg)] px-3 py-1 text-xs font-medium text-[var(--ink-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink)]"
+                >
+                  {#if copiedHighlights}
+                    <Check class="h-3.5 w-3.5 text-[var(--status)]" />
+                    Copied
+                  {:else}
+                    <Copy class="h-3.5 w-3.5" />
+                    Copy bullets
+                  {/if}
+                </button>
               </div>
             </div>
           {/key}
